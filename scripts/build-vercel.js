@@ -23,4 +23,21 @@ if (!fs.existsSync(path.join(outputDir, "index.html"))) {
   process.exit(1);
 }
 
-console.log("Vercel static site built successfully into web-dist/");
+// Inject the optional cinematic story layer into the static website build.
+const builtIndex = path.join(outputDir, "index.html");
+let html = fs.readFileSync(builtIndex, "utf8");
+if (!html.includes("/story.css")) {
+  html = html.replace("</head>", '  <link rel="stylesheet" href="/story.css">\n</head>');
+}
+if (!html.includes("/story.js")) {
+  html = html.replace("</body>", '  <script src="/story.js" defer></script>\n</body>');
+}
+fs.writeFileSync(builtIndex, html, "utf8");
+for (const asset of ["story.css", "story.js"]) {
+  if (!fs.existsSync(path.join(outputDir, asset))) {
+    console.error("Vercel build failed: missing cinematic story asset " + asset);
+    process.exit(1);
+  }
+}
+
+console.log("Vercel static site built successfully into web-dist/ (cinematic story enabled).");
