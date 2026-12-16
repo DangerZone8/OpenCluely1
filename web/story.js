@@ -1,85 +1,220 @@
 (function () {
   "use strict";
   if (document.getElementById("slickly-story")) return;
+
   var section = document.createElement("section");
   section.className = "story-section";
-  section.id = "the-story";
+  section.id = "slickly-story";
   section.setAttribute("aria-labelledby", "story-title");
   section.innerHTML = `
     <div class="story-wrap">
       <header class="story-heading">
-        <div><p class="story-kicker">A little story about big possibilities</p><h2 id="story-title">One open laptop.<br><em>A whole new chapter.</em></h2></div>
-        <p class="story-heading-copy">From the quiet before a big moment to the confidence after it. See how a little preparation and the right tools can help you move forward.</p>
+        <div><p class="story-kicker">A story in five scenes</p><h2 id="story-title">One big moment.<br><em>A whole new future.</em></h2></div>
+        <p class="story-heading-copy">A late-night goal becomes a confident conversation, a new opportunity, and a reason to celebrate. This is the Slickly story.</p>
       </header>
-      <div class="story-layout">
-        <nav class="story-steps" aria-label="Story chapters">
-          <button class="story-step" type="button" data-story-step="0" aria-current="step"><span class="story-step-index">01</span><span><strong>The beginning</strong><small>A goal, a desk, and a little courage.</small></span></button>
-          <button class="story-step" type="button" data-story-step="1"><span class="story-step-index">02</span><span><strong>Power on</strong><small>Open Slickly. Get in your flow.</small></span></button>
-          <button class="story-step" type="button" data-story-step="2"><span class="story-step-index">03</span><span><strong>The interview</strong><small>Show up ready for the conversation.</small></span></button>
-          <button class="story-step" type="button" data-story-step="3"><span class="story-step-index">04</span><span><strong>In your corner</strong><small>Keep notes, context and ideas close.</small></span></button>
-          <button class="story-step" type="button" data-story-step="4"><span class="story-step-index">05</span><span><strong>That feeling</strong><small>A new opportunity. A new chapter.</small></span></button>
-        </nav>
-        <div class="story-stage" aria-label="Animated Slickly story">
-          <div class="story-stage-top"><span>THE SLICKLY STORY / 2026</span><span class="story-live">A MOMENT IN MOTION</span></div>
-          <div class="story-scene is-active" data-story-scene="0">
-            <div class="story-scene-inner"><div class="story-room">
-              <div class="story-glow"></div><div class="story-window"><div class="story-moon"></div></div>
-              <div class="story-person"><i class="hair"></i><i class="head"></i><i class="body"></i><i class="arm"></i></div>
-              <div class="story-desk"></div><div class="story-laptop"><div class="story-laptop-screen"></div><div class="story-laptop-base"></div></div>
-            </div></div><p class="story-caption"><b>Every big thing starts somewhere.</b>A curious mind. A late-night idea. A goal worth showing up for.</p>
+      <div class="story-experience">
+        <div class="story-stage" aria-label="Animated illustrated story about preparing for an interview with Slickly">
+          <div class="story-stage-top"><span>THE SLICKLY STORY</span><span class="story-live"><i></i> CHAPTER <b data-story-number>01</b> / 05</span></div>
+          <div class="story-art-wrap">
+            <svg class="story-art" viewBox="0 0 1200 720" role="img" aria-labelledby="story-art-title story-art-desc">
+              <title id="story-art-title">A journey from interview nerves to a new opportunity</title>
+              <desc id="story-art-desc">A continuous illustrated story: a student prepares at night, opens Slickly, joins an interview, uses their notes and context, then celebrates a job offer.</desc>
+              <defs>
+                <linearGradient id="roomNight" x2="1" y2="1"><stop stop-color="#111c36"/><stop offset=".56" stop-color="#172b32"/><stop offset="1" stop-color="#101a19"/></linearGradient>
+                <linearGradient id="roomDawn" x2="0" y2="1"><stop stop-color="#293e64"/><stop offset=".58" stop-color="#d58a65"/><stop offset="1" stop-color="#f2bf76"/></linearGradient>
+                <linearGradient id="deskGrad" x2="0" y2="1"><stop stop-color="#927052"/><stop offset="1" stop-color="#3d2d2b"/></linearGradient>
+                <linearGradient id="screenGrad" x2="1" y2="1"><stop stop-color="#152a27"/><stop offset="1" stop-color="#071310"/></linearGradient>
+                <linearGradient id="limeGrad" x2="1" y2="1"><stop stop-color="#e1ff8a"/><stop offset=".5" stop-color="#9df34b"/><stop offset="1" stop-color="#36ce87"/></linearGradient>
+                <linearGradient id="skinGrad" x2="1" y2="1"><stop stop-color="#f3c49a"/><stop offset="1" stop-color="#b8795d"/></linearGradient>
+                <linearGradient id="hoodieGrad" x2="1" y2="1"><stop stop-color="#526b85"/><stop offset="1" stop-color="#26364f"/></linearGradient>
+                <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#eaffd9" stop-opacity=".25"/><stop offset="1" stop-color="#b8ffd9" stop-opacity=".035"/></linearGradient>
+                <radialGradient id="greenAura"><stop stop-color="#aaff54" stop-opacity=".48"/><stop offset="1" stop-color="#4cff9a" stop-opacity="0"/></radialGradient>
+                <filter id="softGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+                <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+                <symbol id="student" viewBox="0 0 250 360">
+                  <path d="M42 360Q35 255 64 190Q85 153 126 153Q178 154 195 205L225 360Z" fill="url(#hoodieGrad)"/>
+                  <path d="M87 183Q125 213 167 180L184 220Q128 256 70 218Z" fill="#7189a0" opacity=".55"/>
+                  <path d="M93 152Q83 121 89 91Q96 38 143 36Q191 39 194 96Q197 142 169 166Q127 185 93 152Z" fill="url(#skinGrad)"/>
+                  <path d="M81 111Q70 54 119 22Q164 -1 201 46Q215 70 195 111L182 84Q160 57 125 69Q103 73 81 111Z" fill="#1d202b"/>
+                  <path d="M94 95Q111 78 137 83" stroke="#302d32" stroke-width="8" stroke-linecap="round"/>
+                  <ellipse cx="119" cy="111" rx="6" ry="8" fill="#222b36"/><ellipse cx="164" cy="108" rx="6" ry="8" fill="#222b36"/>
+                  <path d="M126 143Q144 151 160 139" stroke="#965e52" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path d="M69 229Q35 232 24 276L13 311" stroke="url(#skinGrad)" stroke-width="24" stroke-linecap="round" fill="none"/>
+                  <path d="M189 225Q217 234 230 268" stroke="url(#skinGrad)" stroke-width="23" stroke-linecap="round" fill="none"/>
+                </symbol>
+              </defs>
+              <g class="story-bg">
+                <rect width="1200" height="720" rx="22" fill="url(#roomNight)"/>
+                <circle cx="920" cy="160" r="210" fill="url(#greenAura)" opacity=".4"/>
+                <g opacity=".12" stroke="#c9f9d0"><path d="M0 570H1200M0 620H1200M160 0V720M320 0V720M480 0V720M640 0V720M800 0V720M960 0V720"/></g>
+                <rect x="770" y="70" width="300" height="245" rx="12" fill="#0d1c29" stroke="#728a89" stroke-opacity=".65" stroke-width="8"/>
+                <rect x="786" y="86" width="268" height="212" rx="5" fill="#233d50"/>
+                <circle cx="965" cy="142" r="42" fill="#d5ecad" opacity=".86"/>
+                <path d="M786 254L888 175L945 225L1002 167L1054 226V298H786Z" fill="#526b70" opacity=".75"/>
+                <path d="M0 570Q300 530 600 566T1200 550V720H0Z" fill="#0d151b" opacity=".45"/>
+              </g>
+
+              <g class="story-scene-art is-active" data-story-scene="0">
+                <g class="scene-floating"><rect x="90" y="82" width="255" height="112" rx="16" fill="#101b2c" stroke="#8092a8" stroke-opacity=".45"/><text x="118" y="126" fill="#d5e6f3" font-size="22" font-family="Arial">INTERVIEW TOMORROW</text><text x="118" y="165" fill="#a5b7c9" font-size="17" font-family="Arial">You’ve got this.</text></g>
+                <g transform="translate(140 255) scale(1.18)"><use href="#student" width="250" height="360"/></g>
+                <ellipse cx="610" cy="616" rx="520" ry="34" fill="#02070c" opacity=".5" filter="url(#shadow)"/>
+                <path d="M0 550Q540 515 1200 548V720H0Z" fill="url(#deskGrad)"/>
+                <g class="laptop-closed"><path d="M570 548L965 548L1032 590L525 590Z" fill="#a6b9b4"/><path d="M590 550L955 550L995 578L556 578Z" fill="#24383b"/><path d="M730 559h72" stroke="#b9d7c5" stroke-width="3" opacity=".6"/></g>
+                <g transform="translate(95 515)"><rect width="95" height="55" rx="8" fill="#1b2930"/><text x="15" y="34" font-size="16" fill="#d8e5e4" font-family="Arial">DREAM</text></g>
+                <text x="845" y="385" fill="#d9e7e4" font-size="19" font-family="Arial" opacity=".8">11:47 PM</text>
+                <path d="M480 410Q515 385 542 407" stroke="#f3c49a" stroke-width="17" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <g class="story-scene-art" data-story-scene="1">
+                <circle cx="820" cy="330" r="280" fill="url(#greenAura)" filter="url(#softGlow)"/>
+                <g transform="translate(80 255) scale(1.18)"><use href="#student" width="250" height="360"/></g>
+                <path d="M0 550Q540 515 1200 548V720H0Z" fill="url(#deskGrad)"/>
+                <g class="laptop-open">
+                  <path d="M540 310Q540 292 558 292H958Q976 292 976 310V548H540Z" fill="#9bb3a9" stroke="#d9f2d6" stroke-width="5"/>
+                  <rect x="555" y="307" width="406" height="223" rx="8" fill="url(#screenGrad)"/>
+                  <circle cx="758" cy="420" r="85" fill="url(#greenAura)"/>
+                  <path d="M743 365Q786 347 800 382Q813 412 773 434Q737 454 757 479Q779 501 815 473" fill="none" stroke="url(#limeGrad)" stroke-width="21" stroke-linecap="round"/>
+                  <text x="758" y="510" fill="#efffe7" font-size="23" font-family="Arial" font-weight="700" text-anchor="middle">SLICKLY AI</text>
+                  <path d="M500 550H1015L1062 588Q1066 599 1048 600H465Q448 598 454 585Z" fill="#c5d6c6"/>
+                </g>
+                <g class="scene-floating"><rect x="840" y="88" width="280" height="150" rx="18" fill="#10241e" stroke="#9efb67" stroke-opacity=".8" stroke-width="2"/><text x="875" y="132" fill="#b8ff7b" font-size="19" font-family="Arial">YOUR AI WORKSPACE</text><text x="875" y="176" fill="#f2f9ed" font-size="25" font-family="Arial" font-weight="700">Ready when you are.</text><text x="875" y="209" fill="#b1cbb2" font-size="16" font-family="Arial">Chat · Voice · Screen AI</text></g>
+              </g>
+
+              <g class="story-scene-art" data-story-scene="2">
+                <path d="M0 550Q540 515 1200 548V720H0Z" fill="url(#deskGrad)"/>
+                <g transform="translate(45 280) scale(1.05)"><use href="#student" width="250" height="360"/></g>
+                <g class="interview-screen">
+                  <rect x="410" y="100" width="690" height="430" rx="24" fill="#a8b9ae" stroke="#dff4d9" stroke-width="7"/>
+                  <rect x="428" y="118" width="654" height="394" rx="14" fill="#101c27"/>
+                  <rect x="450" y="140" width="610" height="38" rx="8" fill="#263b42"/>
+                  <circle cx="472" cy="159" r="5" fill="#9df34b"/><text x="495" y="165" fill="#d9e9df" font-size="15" font-family="Arial">INTERVIEW ROOM · CONNECTED</text>
+                  <rect x="455" y="195" width="288" height="235" rx="12" fill="#293d47"/>
+                  <rect x="760" y="195" width="288" height="235" rx="12" fill="#314b4b"/>
+                  <circle cx="600" cy="284" r="48" fill="#c68b6d"/><path d="M548 278Q553 213 608 221Q650 228 650 278Q613 248 548 278" fill="#302c35"/><path d="M530 412Q539 340 600 339Q667 341 680 412Z" fill="#657c90"/>
+                  <circle cx="900" cy="284" r="48" fill="#e6bd98"/><path d="M851 273Q850 217 903 218Q952 218 951 276Q919 245 851 273" fill="#292c35"/><path d="M830 412Q839 340 900 339Q967 341 980 412Z" fill="#527b66"/>
+                  <text x="485" y="460" fill="#f2f6eb" font-size="16" font-family="Arial">YOU</text><text x="790" y="460" fill="#f2f6eb" font-size="16" font-family="Arial">INTERVIEWER</text>
+                  <g transform="translate(680 474)"><circle cx="0" cy="0" r="17" fill="#314b4d"/><circle cx="50" cy="0" r="17" fill="#314b4d"/><circle cx="100" cy="0" r="17" fill="#dc5c5c"/></g>
+                </g>
+                <g class="scene-floating"><rect x="800" y="48" width="310" height="55" rx="24" fill="#15382c" stroke="#a8f66e"/><circle cx="832" cy="75" r="9" fill="#a8f66e"/><text x="854" y="82" fill="#eaffdf" font-size="18" font-family="Arial">You’re ready. Be yourself.</text></g>
+              </g>
+
+              <g class="story-scene-art" data-story-scene="3">
+                <circle cx="850" cy="330" r="300" fill="url(#greenAura)" filter="url(#softGlow)"/>
+                <g transform="translate(20 290) scale(.92)"><use href="#student" width="250" height="360"/></g>
+                <path d="M0 550Q540 515 1200 548V720H0Z" fill="url(#deskGrad)"/>
+                <g class="app-window">
+                  <rect x="330" y="78" width="770" height="475" rx="20" fill="#0e1d1b" stroke="#b7e5a7" stroke-opacity=".7" stroke-width="3"/>
+                  <rect x="330" y="78" width="770" height="58" rx="20" fill="#1c3028"/>
+                  <text x="365" y="115" fill="#d6ff8a" font-size="22" font-family="Arial" font-weight="700">✳ SLICKLY</text><text x="1005" y="114" fill="#a9bcae" font-size="14" font-family="Arial" text-anchor="end">YOUR WORKSPACE</text>
+                  <rect x="365" y="160" width="435" height="345" rx="12" fill="#172824" stroke="#45624d"/>
+                  <text x="395" y="202" fill="#9ff36b" font-size="15" font-family="Arial">INTERVIEW PREP · YOUR NOTES</text>
+                  <text x="395" y="251" fill="#f1f8e9" font-size="26" font-family="Arial" font-weight="700">Make your thinking clear.</text>
+                  <rect x="395" y="277" width="360" height="10" rx="5" fill="#506457"/><rect x="395" y="300" width="320" height="10" rx="5" fill="#40554a"/><rect x="395" y="323" width="340" height="10" rx="5" fill="#40554a"/>
+                  <rect x="395" y="368" width="360" height="105" rx="10" fill="#233e2c" stroke="#83c75e" stroke-opacity=".7"/>
+                  <text x="415" y="402" fill="#c9f9a3" font-size="15" font-family="Arial">YOUR CONTEXT</text><text x="415" y="435" fill="#f3f8e9" font-size="17" font-family="Arial">Prep notes · Key ideas · Next steps</text>
+                  <rect x="820" y="160" width="245" height="145" rx="12" fill="#243b30" stroke="#a2e66c"/><text x="845" y="199" fill="#baff82" font-size="16" font-family="Arial">KEEP THE THREAD</text><text x="845" y="238" fill="#f1f7e9" font-size="19" font-family="Arial">Useful context</text><text x="845" y="269" fill="#c4d6c0" font-size="16" font-family="Arial">in one place.</text>
+                  <rect x="820" y="325" width="245" height="180" rx="12" fill="#172c29" stroke="#456c53"/><circle cx="855" cy="365" r="12" fill="#a4ef68"/><text x="880" y="371" fill="#f2f8e9" font-size="16" font-family="Arial">Follow-up ideas</text><path d="M845 407H1035M845 438H1015M845 469H1025" stroke="#8cae91" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+                </g>
+              </g>
+
+              <g class="story-scene-art" data-story-scene="4">
+                <rect width="1200" height="720" fill="url(#roomDawn)"/>
+                <circle cx="940" cy="210" r="115" fill="#ffe2a2" opacity=".75"/>
+                <path d="M0 500L160 330L280 470L420 285L570 480L740 320L880 470L1010 350L1200 510V720H0Z" fill="#41516a" opacity=".42"/>
+                <path d="M0 570L160 460L300 565L450 420L620 560L780 450L930 555L1080 440L1200 535V720H0Z" fill="#273c4b" opacity=".5"/>
+                <g class="celebrating-student" transform="translate(410 245) scale(1.4)">
+                  <path d="M42 360Q35 255 64 190Q85 153 126 153Q178 154 195 205L225 360Z" fill="#263b55"/>
+                  <path d="M93 152Q83 121 89 91Q96 38 143 36Q191 39 194 96Q197 142 169 166Q127 185 93 152Z" fill="url(#skinGrad)"/>
+                  <path d="M81 111Q70 54 119 22Q164 -1 201 46Q215 70 195 111L182 84Q160 57 125 69Q103 73 81 111Z" fill="#1d202b"/>
+                  <path d="M75 205L-12 115" stroke="#f3c49a" stroke-width="27" stroke-linecap="round"/><path d="M185 205L274 100" stroke="#f3c49a" stroke-width="27" stroke-linecap="round"/>
+                  <path d="M-30 120L-42 85L-8 78L9 104Z" fill="#f3c49a"/><path d="M258 104L272 67L305 82L290 115Z" fill="#f3c49a"/>
+                  <path d="M119 133Q145 166 174 131" stroke="#8f4e45" stroke-width="8" fill="none" stroke-linecap="round"/>
+                </g>
+                <g class="offer-card">
+                  <rect x="730" y="170" width="350" height="340" rx="24" fill="#f0ffe5" stroke="#b6f879" stroke-width="5"/>
+                  <circle cx="905" cy="258" r="55" fill="#c7f5a1"/><path d="M879 258L898 278L936 232" stroke="#236c3c" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                  <text x="905" y="365" text-anchor="middle" fill="#173624" font-size="36" font-family="Arial" font-weight="700">JOB OFFER!</text>
+                  <text x="905" y="410" text-anchor="middle" fill="#3c6748" font-size="20" font-family="Arial">We’d love to have you.</text>
+                  <text x="905" y="458" text-anchor="middle" fill="#527b5b" font-size="16" font-family="Arial">A new chapter starts here.</text>
+                </g>
+                <g class="confetti" fill="#c9ff77"><circle cx="180" cy="160" r="9"/><circle cx="330" cy="100" r="7"/><circle cx="620" cy="130" r="8"/><circle cx="1120" cy="150" r="10"/><circle cx="250" cy="380" r="8"/><circle cx="680" cy="570" r="7"/><circle cx="1080" cy="570" r="9"/></g>
+              </g>
+            </svg>
           </div>
-          <div class="story-scene" data-story-scene="1">
-            <div class="story-scene-inner"><div class="story-room open">
-              <div class="story-glow"></div><div class="story-window"><div class="story-moon"></div></div>
-              <div class="story-person"><i class="hair"></i><i class="head"></i><i class="body"></i><i class="arm"></i></div>
-              <div class="story-desk"></div><div class="story-laptop"><div class="story-laptop-screen"></div><div class="story-laptop-base"></div></div>
-            </div></div><p class="story-caption"><b>And then, the glow.</b>Open Slickly. Bring your thoughts, questions and prep into one focused space.</p>
-          </div>
-          <div class="story-scene" data-story-scene="2">
-            <div class="story-scene-inner"><div class="story-interview">
-              <div class="story-callbar"><span>INTERVIEW ROOM / CONNECTED</span><span>● LIVE SESSION</span></div>
-              <div class="story-people"><div class="story-person-tile"><i class="story-avatar"></i><small>YOU · READY</small></div><div class="story-person-tile"><i class="story-avatar"></i><small>INTERVIEWER</small></div></div>
-              <div class="story-call-footer"><i></i><i></i><i></i><i></i></div>
-            </div></div><p class="story-caption"><b>The moment is yours.</b>Take a breath, listen closely, and let your own thinking lead the conversation.</p>
-          </div>
-          <div class="story-scene" data-story-scene="3">
-            <div class="story-scene-inner"><div class="story-slickly-card">
-              <div class="story-app-window"><div class="story-app-head">✳ SLICKLY / YOUR WORKSPACE</div><div class="story-app-body"><small>SESSION NOTES · CONTEXT READY</small><h4>Think clearly. Stay present.</h4><p>Keep useful notes, revisit your prep and organise follow-up thoughts without losing the thread.</p><div class="story-app-answer">A good answer starts with understanding the question. Take your time, structure your thoughts, and make it yours.</div></div></div>
-              <div class="story-context-pill"><b>✳ YOUR CONTEXT</b>Prep notes<br>Key ideas<br>Questions to ask<br>Next steps</div>
-            </div></div><p class="story-caption"><b>A little more in your corner.</b>Slickly keeps your workflow organised. Use assistance only where the interview rules allow it.</p>
-          </div>
-          <div class="story-scene" data-story-scene="4">
-            <div class="story-scene-inner"><span class="story-spark s1">✳</span><span class="story-spark s2">✦</span><span class="story-spark s3">✧</span>
-              <div class="story-offer"><div class="story-offer-icon">✓</div><small>INCOMING GOOD NEWS</small><h3>We'd love to have you.</h3><p>All that preparation. One more door opening.<br>Here's to what comes next.</p></div>
-            </div><p class="story-caption"><b>And then, the message.</b>Celebrate the progress. The next chapter is waiting.</p>
-          </div>
-          <div class="story-controls"><button class="story-control" type="button" data-story-prev aria-label="Previous chapter">←</button><button class="story-control" type="button" data-story-next aria-label="Next chapter">→</button></div>
-          <div class="story-progress" aria-hidden="true"><span></span></div>
+          <div class="story-scene-copy" aria-live="polite"><div><span data-story-kicker>01 / THE LATE NIGHT</span><h3 data-story-title>One more thing to prepare for.</h3><p data-story-description>Tomorrow matters. The room is quiet, the laptop is closed, and the big question is on your mind.</p></div></div>
+          <div class="story-footer"><div class="story-timeline" role="group" aria-label="Story chapters">
+            <button type="button" data-story-step="0" aria-current="step"><span>01</span><b>The goal</b></button>
+            <button type="button" data-story-step="1"><span>02</span><b>Discover Slickly</b></button>
+            <button type="button" data-story-step="2"><span>03</span><b>The interview</b></button>
+            <button type="button" data-story-step="3"><span>04</span><b>Stay in flow</b></button>
+            <button type="button" data-story-step="4"><span>05</span><b>The offer</b></button>
+          </div><div class="story-controls"><button type="button" data-story-prev aria-label="Previous scene">←</button><button type="button" data-story-pause aria-label="Pause animation">Ⅱ</button><button type="button" data-story-next aria-label="Next scene">→</button></div></div>
+          <div class="story-progress"><span></span></div>
         </div>
       </div>
     </div>`;
+
   var hero = document.querySelector(".hero");
   if (hero && hero.parentNode) hero.parentNode.insertBefore(section, hero.nextSibling);
   else document.querySelector("main")?.prepend(section);
+
   var steps = Array.prototype.slice.call(section.querySelectorAll("[data-story-step]"));
   var scenes = Array.prototype.slice.call(section.querySelectorAll("[data-story-scene]"));
   var progress = section.querySelector(".story-progress span");
+  var number = section.querySelector("[data-story-number]");
+  var kicker = section.querySelector("[data-story-kicker]");
+  var title = section.querySelector("[data-story-title]");
+  var description = section.querySelector("[data-story-description]");
+  var pause = section.querySelector("[data-story-pause]");
   var current = 0;
+  var timer = null;
+  var paused = false;
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var copy = [
+    ["01 / THE LATE NIGHT","One more thing to prepare for.","Tomorrow matters. The room is quiet, the laptop is closed, and the big question is on your mind."],
+    ["02 / A NEW GLOW","Meet your new workspace.","You open Slickly. Chat, Voice AI and Screen AI bring your preparation tools into one focused workspace."],
+    ["03 / SHOW UP","The interview begins.","The call connects. Take a breath, listen carefully and let your own knowledge lead the conversation."],
+    ["04 / IN YOUR CORNER","Keep your thoughts together.","Slickly helps organise prep notes, context and follow-up ideas, so you can stay focused on the conversation."],
+    ["05 / THE NEXT CHAPTER","You did it. Congratulations!","The message arrives. The work you put in brought you here. Take the win — and imagine what comes next."]
+  ];
   function show(index) {
     current = (index + scenes.length) % scenes.length;
-    steps.forEach(function (step, i) {
-      if (i === current) step.setAttribute("aria-current", "step");
+    steps.forEach(function (step) {
+      var active = Number(step.getAttribute("data-story-step")) === current;
+      if (active) step.setAttribute("aria-current", "step");
       else step.removeAttribute("aria-current");
     });
-    scenes.forEach(function (scene, i) { scene.classList.toggle("is-active", i === current); });
+    scenes.forEach(function (scene) { scene.classList.toggle("is-active", Number(scene.getAttribute("data-story-scene")) === current); });
+    number.textContent = String(current + 1).padStart(2, "0");
+    kicker.textContent = copy[current][0];
+    title.textContent = copy[current][1];
+    description.textContent = copy[current][2];
     progress.style.width = ((current + 1) / scenes.length * 100) + "%";
   }
-  steps.forEach(function (step) { step.addEventListener("click", function () { show(Number(step.getAttribute("data-story-step"))); }); });
-  section.querySelector("[data-story-prev]").addEventListener("click", function () { show(current - 1); });
-  section.querySelector("[data-story-next]").addEventListener("click", function () { show(current + 1); });
+  function stop() { if (timer) window.clearInterval(timer); timer = null; }
+  function start() {
+    stop();
+    if (paused || reduced || document.hidden) return;
+    timer = window.setInterval(function () { show(current + 1); }, 6200);
+  }
+  steps.forEach(function (step) { step.addEventListener("click", function () { show(Number(step.getAttribute("data-story-step"))); start(); }); });
+  section.querySelector("[data-story-prev]").addEventListener("click", function () { show(current - 1); start(); });
+  section.querySelector("[data-story-next]").addEventListener("click", function () { show(current + 1); start(); });
+  pause.addEventListener("click", function () {
+    paused = !paused;
+    pause.textContent = paused ? "▶" : "Ⅱ";
+    pause.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
+    start();
+  });
+  section.addEventListener("mouseenter", stop);
+  section.addEventListener("mouseleave", start);
+  section.addEventListener("focusin", stop);
+  section.addEventListener("focusout", function (event) { if (!section.contains(event.relatedTarget)) start(); });
+  document.addEventListener("visibilitychange", start);
   section.addEventListener("keydown", function (event) {
-    if (event.key === "ArrowRight") { show(current + 1); }
-    if (event.key === "ArrowLeft") { show(current - 1); }
+    if (event.key === "ArrowRight") { show(current + 1); start(); }
+    if (event.key === "ArrowLeft") { show(current - 1); start(); }
   });
   show(0);
+  start();
 })();
