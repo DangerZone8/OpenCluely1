@@ -50,7 +50,7 @@
 .story-laptop-screen:after{content:"";width:44px;height:44px;border:1px solid rgba(215,255,105,.45);border-radius:50%;box-shadow:0 0 0 9px rgba(215,255,105,.07),0 0 28px rgba(215,255,105,.3)}
 .story-laptop-base{height:10px;margin:0 -13px;border-radius:0 0 10px 10px;background:linear-gradient(#d5dec9,#68765f)}
 .story-glow{position:absolute;z-index:0;left:35%;top:22%;width:240px;height:240px;border-radius:50%;background:#caff5a;filter:blur(100px);opacity:.13;transition:opacity .5s}
-.story-room.open .story-glow{opacity:.32}
+.story-room.open .story-glow{opacity:.32}.story-room.open .story-laptop-screen{transform-origin:bottom;animation:story-laptop-open 1.1s cubic-bezier(.2,.8,.2,1) both}
 .story-interview{width:min(100%,550px);padding:18px;border:1px solid rgba(230,255,213,.2);border-radius:15px;background:rgba(10,17,12,.76);box-shadow:0 25px 65px rgba(0,0,0,.3);backdrop-filter:blur(15px)}
 .story-callbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.12);color:#b8c4ad;font:10px var(--mono)}
 .story-callbar span:last-child{color:#d7ff69}
@@ -80,10 +80,10 @@
 .story-offer p{margin:0;color:#b5c1ac;font-size:12px}
 .story-spark{position:absolute;color:#d7ff69;font-size:25px;text-shadow:0 0 22px #d7ff69;animation:story-sparkle 2s ease-in-out infinite}
 .story-spark.s1{left:8%;top:20%}.story-spark.s2{right:9%;top:18%;animation-delay:-.7s}.story-spark.s3{right:17%;bottom:13%;animation-delay:-1.3s}
-@keyframes story-orbit{to{transform:rotate(360deg)}}
+@keyframes story-orbit{to{transform:rotate(360deg)}}\n@keyframes story-laptop-open{from{transform:perspective(450px) rotateX(72deg);opacity:.35}to{transform:perspective(450px) rotateX(0);opacity:1}}
 @keyframes story-app-float{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-9px)}}
 @keyframes story-offer-in{from{opacity:0;transform:translateY(20px) rotate(8deg) scale(.92)}to{opacity:1;transform:translateY(0) rotate(2deg) scale(1)}}
 @keyframes story-sparkle{50%{opacity:.45;transform:scale(.72) rotate(18deg)}}
 @media(max-width:900px){.story-heading{display:block}.story-heading-copy{max-width:520px;margin-top:18px}.story-layout{grid-template-columns:1fr}.story-steps{display:grid;grid-template-columns:repeat(5,1fr);border:0;gap:6px}.story-step{display:block;padding:12px 8px;border:1px solid rgba(240,247,224,.15);border-radius:9px}.story-step[aria-current="step"]{padding:12px 8px;border-color:rgba(215,255,105,.5);background:rgba(215,255,105,.06)}.story-step:before{display:none}.story-step strong{font-size:13px}.story-step small{display:none}.story-stage{min-height:470px}}
 @media(max-width:600px){.story-wrap{width:calc(100% - 36px)}.story-section{padding:76px 0}.story-heading{margin-bottom:30px}.story-steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.story-step{text-align:center;padding:10px 3px}.story-step[aria-current="step"]{padding:10px 3px}.story-step-index{font-size:9px}.story-step strong{font-size:10px;line-height:1.2}.story-stage{min-height:430px;border-radius:15px}.story-scene{padding:14px;inset:48px 0 66px}.story-scene-inner{min-height:320px}.story-room{transform:scale(.82);transform-origin:center}.story-interview{padding:12px}.story-person-tile{min-height:110px}.story-slickly-card{grid-template-columns:1fr}.story-context-pill{display:none}.story-caption{left:14px;bottom:15px;max-width:58%;font-size:10px}.story-caption b{font-size:15px}.story-controls{right:12px;bottom:12px}.story-control{width:34px;height:34px}.story-offer{padding:23px 17px}.story-stage-top{padding:14px}}
-@media(prefers-reduced-motion:reduce){.story-stage:before,.story-app-window,.story-offer,.story-spark,.story-room .story-glow{animation:none!important}.story-scene{transition:none}.story-step,.story-control{transition:none}}
+@media(prefers-reduced-motion:reduce){.story-stage:before,.story-app-window,.story-offer,.story-spark,.story-room .story-glow,.story-room.open .story-laptop-screen{animation:none!important}.story-scene{transition:none}.story-step,.story-control{transition:none}}
