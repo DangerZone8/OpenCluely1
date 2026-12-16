@@ -215,6 +215,166 @@
     if (event.key === "ArrowRight") { show(current + 1); start(); }
     if (event.key === "ArrowLeft") { show(current - 1); start(); }
   });
+
+  // Progressive-enhancement 3D story. The illustrated story remains as a fallback
+  // when WebGL or the remote Three.js module is unavailable.
+  var story3dCanvas = document.createElement("canvas");
+  story3dCanvas.className = "story-3d-canvas";
+  story3dCanvas.setAttribute("aria-hidden", "true");
+  section.querySelector(".story-art-wrap").appendChild(story3dCanvas);
+  section.classList.add("story-3d-pending");
+
+  function boot3DStory(THREE) {
+    try {
+      var renderer = new THREE.WebGLRenderer({ canvas: story3dCanvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+      renderer.setSize(story3dCanvas.clientWidth || 1200, story3dCanvas.clientHeight || 720, false);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
+
+      var scene = new THREE.Scene();
+      scene.background = new THREE.Color("#101916");
+      scene.fog = new THREE.Fog("#101916", 12, 32);
+      var camera = new THREE.PerspectiveCamera(36, 5 / 3, .1, 100);
+      camera.position.set(0, 4.4, 13);
+      var clock = new THREE.Clock();
+      var mat = function(color, roughness, metalness) {
+        return new THREE.MeshStandardMaterial({ color: color, roughness: roughness == null ? .72 : roughness, metalness: metalness || 0 });
+      };
+      var wood = mat("#684a36"), dark = mat("#17232a"), metal = mat("#aab8b2", .28, .78);
+      var skin = mat("#bd8062"), hair = mat("#211e25"), hoodie = mat("#334c65");
+      var lime = mat("#baff73", .35, .18), glass = new THREE.MeshStandardMaterial({color:"#172e36",roughness:.18,metalness:.35});
+      var add = function(geometry, material, parent, x,y,z) {
+        var mesh = new THREE.Mesh(geometry, material);
+        mesh.position.set(x||0,y||0,z||0); mesh.castShadow=true; mesh.receiveShadow=true;
+        (parent||scene).add(mesh); return mesh;
+      };
+      scene.add(new THREE.HemisphereLight("#dce9df", "#26302c", 2.0));
+      var key = new THREE.DirectionalLight("#ffe0bd", 3.2); key.position.set(-5,9,7); key.castShadow=true; key.shadow.mapSize.set(2048,2048); scene.add(key);
+      var rim = new THREE.PointLight("#a7ff72", 18, 18); rim.position.set(4,4,1); scene.add(rim);
+      var floor = add(new THREE.PlaneGeometry(40,40), mat("#18211f"), scene, 0,-.08,0); floor.rotation.x=-Math.PI/2;
+      var backWall = add(new THREE.BoxGeometry(18,9,.25), mat("#202d32"), scene, 0,4.4,-5);
+      var windowFrame = add(new THREE.BoxGeometry(4.6,3.4,.18), metal, scene, 3.7,5,-4.78);
+      var windowGlass = add(new THREE.PlaneGeometry(4.25,3.05), mat("#354f65",.2,.1), scene, 3.7,5,-4.65);
+      var mullion = add(new THREE.BoxGeometry(.07,3.05,.06), metal, scene, 3.7,5,-4.57);
+      var sill = add(new THREE.BoxGeometry(4.7,.12,.32), wood, scene, 3.7,3.28,-4.65);
+      var desk = add(new THREE.BoxGeometry(9,.22,3.3), wood, scene, 0,1.05,-.15);
+      for (var legX of [-3.9,3.9]) for (var legZ of [-1.25,1.25]) add(new THREE.BoxGeometry(.16,1.1,.16), dark, scene, legX,.48,legZ);
+      var laptop = new THREE.Group(); scene.add(laptop); laptop.position.set(.45,1.2,-.25);
+      var base = add(new THREE.BoxGeometry(3.5,.13,2.35), metal, laptop,0,0,0);
+      var keyboard = add(new THREE.BoxGeometry(2.5,.025,1.25), dark, laptop,0,.08,.15);
+      var screenPivot = new THREE.Group(); laptop.add(screenPivot); screenPivot.position.set(0,.08,-1.08);
+      var screenBack = add(new THREE.BoxGeometry(3.5,2.25,.12), metal, screenPivot,0,1.1,0);
+      var screen = add(new THREE.PlaneGeometry(3.25,1.98), glass, screenPivot,0,1.1,.071);
+      var logoGlow = add(new THREE.TorusGeometry(.36,.09,12,48), lime, screenPivot,0,1.22,.09); 
+      var screenText = add(new THREE.BoxGeometry(1.1,.035,.025), lime, screenPivot,0,.55,.1);
+      screenPivot.rotation.x = -1.25;
+      var person = new THREE.Group(); scene.add(person); person.position.set(-2.1,0,1.15);
+      var torso = add(new THREE.CapsuleGeometry(.68,.9,8,16), hoodie, person,0,1.75,0);
+      var neck = add(new THREE.CylinderGeometry(.19,.22,.32,16), skin, person,0,2.55,0);
+      var head = add(new THREE.SphereGeometry(.56,32,24), skin, person,0,3.22,0); head.scale.set(.86,1.08,.9);
+      var hairCap = add(new THREE.SphereGeometry(.57,32,20,0,Math.PI*2,0,Math.PI*.58), hair, person,0,3.48,-.03);
+      var fringe = add(new THREE.BoxGeometry(.72,.2,.24), hair, person,0,3.55,.42);
+      var earL = add(new THREE.SphereGeometry(.12,16,12), skin, person,-.49,3.2,0);
+      var earR = add(new THREE.SphereGeometry(.12,16,12), skin, person,.49,3.2,0);
+      var eyeMat = mat("#211c1c",.35);
+      for (var eyeX of [-.19,.19]) add(new THREE.SphereGeometry(.045,12,10), eyeMat, person,eyeX,3.27,.48);
+      var armL = add(new THREE.CapsuleGeometry(.15,.95,6,12), hoodie, person,-.76,1.92,.04); armL.rotation.z=-.48;
+      var armR = add(new THREE.CapsuleGeometry(.15,.95,6,12), hoodie, person,.76,1.92,.04); armR.rotation.z=.48;
+      var chair = new THREE.Group(); scene.add(chair); chair.position.set(-2.1,0,2.05);
+      add(new THREE.BoxGeometry(1.5,1.7,.22), dark, chair,0,1.2,-.3);
+      add(new THREE.BoxGeometry(1.55,.22,1.3), dark, chair,0,.48,.1);
+      var interviewer = new THREE.Group(); scene.add(interviewer); interviewer.position.set(3.6,2.3,-2.1);
+      add(new THREE.BoxGeometry(2.25,2.25,.15), dark, interviewer,0,0,0);
+      var interviewerFace = add(new THREE.SphereGeometry(.42,24,18), mat("#d9a27f"), interviewer,0,.35,.12);
+      add(new THREE.SphereGeometry(.44,24,18,0,Math.PI*2,0,Math.PI*.6), hair, interviewer,0,.55,.1);
+      var interviewerBody = add(new THREE.CapsuleGeometry(.48,.55,6,12), mat("#607c70"), interviewer,0,-.55,.1);
+      var floatingOffer = new THREE.Group(); scene.add(floatingOffer); floatingOffer.position.set(2.8,3.3,-1.5);
+      var offer = add(new THREE.BoxGeometry(2.4,2.7,.12), mat("#efffe5",.4), floatingOffer,0,0,0);
+      var offerCheck = add(new THREE.TorusGeometry(.34,.08,12,36), mat("#3e9c58"), floatingOffer,0,.55,.1);
+      var confetti = [];
+      for (var ci=0;ci<44;ci++) {
+        var piece=add(new THREE.BoxGeometry(.08,.14,.035),mat(ci%2?"#caff78":"#8be6c1"),scene,(Math.random()-.5)*11,Math.random()*7-1,(Math.random()-.5)*5-1);
+        piece.visible=false; confetti.push(piece);
+      }
+      var sceneTargets = [
+        {cam:[0,4.1,13],look:[0,2.1,0],person:true,laptop:false,call:false,offer:false},
+        {cam:[.5,3.7,10.4],look:[.1,2,0],person:true,laptop:true,call:false,offer:false},
+        {cam:[1.2,4.2,11.8],look:[.7,2.7,-.7],person:true,laptop:false,call:true,offer:false},
+        {cam:[.5,3.6,9.7],look:[.3,2.3,-.1],person:true,laptop:true,call:false,offer:false},
+        {cam:[1.4,4.6,11.5],look:[.3,2.7,-.1],person:true,laptop:false,call:false,offer:true}
+      ];
+      var target = sceneTargets[0], elapsed=0, disposed=false;
+      function applyScene(index) {
+        target=sceneTargets[index]||sceneTargets[0];
+        person.visible=index!==2;
+        laptop.visible=index===1||index===3;
+        interviewer.visible=index===2;
+        floatingOffer.visible=index===4;
+        confetti.forEach(function(p){p.visible=index===4;});
+        scene.background=new THREE.Color(index===4?"#273c50":"#101916");
+        scene.fog.color.copy(scene.background);
+        if(index===1||index===3) rim.intensity=30; else rim.intensity=18;
+        if(index===4) key.color.set("#ffd49c"); else key.color.set("#ffe0bd");
+      }
+      function resize() {
+        var w=story3dCanvas.clientWidth||1200,h=story3dCanvas.clientHeight||720;
+        renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+      }
+      var resizeObserver = "ResizeObserver" in window ? new ResizeObserver(resize) : null;
+      if(resizeObserver) resizeObserver.observe(story3dCanvas.parentElement); else window.addEventListener("resize",resize);
+      function render() {
+        if(disposed) return;
+        var dt=Math.min(clock.getDelta(),.05); elapsed+=dt;
+        camera.position.lerp(new THREE.Vector3(target.cam[0],target.cam[1],target.cam[2]),1-Math.pow(.001,dt));
+        camera.lookAt(target.look[0],target.look[1],target.look[2]);
+        person.position.y=Math.sin(elapsed*1.3)*.025;
+        head.rotation.y=Math.sin(elapsed*.55)*.035;
+        if(laptop.visible) { screenPivot.rotation.x=THREE.MathUtils.damp(screenPivot.rotation.x,-.08,2.2,dt); logoGlow.rotation.z=elapsed*.3; }
+        if(interviewer.visible) interviewerFace.rotation.y=Math.sin(elapsed*1.4)*.04;
+        if(floatingOffer.visible) { floatingOffer.rotation.y=Math.sin(elapsed*.8)*.06; floatingOffer.position.y=3.3+Math.sin(elapsed*1.4)*.08; }
+        confetti.forEach(function(p,i){ if(p.visible){p.position.y=1.5+((elapsed*1.8+i*.37)%5);p.rotation.z+=dt*(i%2?1:-1);} });
+        renderer.render(scene,camera);
+        requestAnimationFrame(render);
+      }
+      applyScene(current); resize(); render();
+      section.classList.remove("story-3d-pending"); section.classList.add("story-3d-ready");
+      section._story3d = { applyScene: applyScene };
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        // Keep a still 3D frame for reduced-motion visitors.
+      }
+    } catch (error) {
+      section.classList.remove("story-3d-pending");
+      section.classList.add("story-3d-fallback");
+    }
+  }
+  import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js")
+    .then(function (THREE) { boot3DStory(THREE); })
+    .catch(function () { section.classList.remove("story-3d-pending"); section.classList.add("story-3d-fallback"); });
+
+  var wheelAccumulator = 0, wheelReset = null;
+  section.addEventListener("wheel", function(event) {
+    if (Math.abs(event.deltaY) < 12 || paused) return;
+    var rect=section.getBoundingClientRect(), active=rect.top<window.innerHeight*.35 && rect.bottom>window.innerHeight*.65;
+    if(!active) return;
+    if((event.deltaY>0 && current===scenes.length-1) || (event.deltaY<0 && current===0)) return;
+    event.preventDefault(); wheelAccumulator+=event.deltaY;
+    if(Math.abs(wheelAccumulator)>48) { show(current+(wheelAccumulator>0?1:-1)); wheelAccumulator=0; start(); }
+    window.clearTimeout(wheelReset); wheelReset=window.setTimeout(function(){wheelAccumulator=0;},220);
+  }, {passive:false});
+  var touchStartY=0;
+  section.addEventListener("touchstart",function(event){if(event.touches.length===1)touchStartY=event.touches[0].clientY;},{passive:true});
+  section.addEventListener("touchend",function(event){
+    if(!touchStartY||!event.changedTouches.length)return;
+    var delta=touchStartY-event.changedTouches[0].clientY; touchStartY=0;
+    if(Math.abs(delta)<42)return;
+    if((delta>0&&current<scenes.length-1)||(delta<0&&current>0)){show(current+(delta>0?1:-1));start();}
+  },{passive:true});
+
   show(0);
   start();
+  if (section._story3d) section._story3d.applyScene(0);
 })();
