@@ -23,7 +23,7 @@ assert.match(js, /The interview begins/);
 assert.match(js, /Keep your thoughts together/);
 assert.match(js, /JOB OFFER!/);
 assert.match(js, /data-story-pause/);
-assert.match(js, /setInterval/);
+assert.match(js, /setInterval/);\nassert.match(js, /three@0\\.170\\.0/);\nassert.match(js, /data-story-scene/);\nassert.match(js, /wheelAccumulator/);\nassert.match(js, /touchstart/);\nassert.match(css, /story-3d-canvas/);
 assert.match(js, /prefers-reduced-motion/);
 assert.match(css, /perspective:1600px/);
 assert.match(css, /story-laptop-rise/);
