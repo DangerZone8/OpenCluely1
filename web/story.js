@@ -281,8 +281,14 @@
       var fringe = add(new THREE.BoxGeometry(.72,.2,.24), hair, person,0,3.55,.42);
       var earL = add(new THREE.SphereGeometry(.12,16,12), skin, person,-.49,3.2,0);
       var earR = add(new THREE.SphereGeometry(.12,16,12), skin, person,.49,3.2,0);
-      var eyeMat = mat("#211c1c",.35);
-      for (var eyeX of [-.19,.19]) add(new THREE.SphereGeometry(.045,12,10), eyeMat, person,eyeX,3.27,.48);
+      var eyeWhite = mat("#f1e6d8",.42), irisMat = mat("#4b625d",.3), pupilMat = mat("#171d20",.25);
+      var eyePairs = [];
+      for (var eyeX of [-.19,.19]) {
+        add(new THREE.SphereGeometry(.075,16,12),eyeWhite,person,eyeX,3.27,.475);
+        var iris=add(new THREE.SphereGeometry(.039,14,10),irisMat,person,eyeX,3.27,.535);
+        add(new THREE.SphereGeometry(.019,12,8),pupilMat,person,eyeX,3.27,.566);
+        eyePairs.push(iris);
+      }
       // Articulated arms and hands let the same protagonist visibly type, react and celebrate.
       var armL = new THREE.Group(); person.add(armL); armL.position.set(-.66,2.12,.08);
       var armR = new THREE.Group(); person.add(armR); armR.position.set(.66,2.12,.08);
@@ -293,6 +299,19 @@
       var forearmR = add(new THREE.CapsuleGeometry(.105,.48,8,12),forearmMat,armR,.30,-.72,.12); forearmR.rotation.z=.42;
       var handL = add(new THREE.SphereGeometry(.14,18,14),skin,armL,-.43,-.98,.18); handL.scale.set(1,.72,1.2);
       var handR = add(new THREE.SphereGeometry(.14,18,14),skin,armR,.43,-.98,.18); handR.scale.set(1,.72,1.2);
+      // Individually modelled fingers add readable hand silhouettes during typing and celebration.
+      var fingers = [];
+      [-1,1].forEach(function(side) {
+        var hand = side < 0 ? handL : handR;
+        for (var fi=0;fi<4;fi++) {
+          var finger = add(new THREE.CapsuleGeometry(.035,.13,5,8),skin,hand,(fi-1.5)*.065,-.09,.08);
+          finger.rotation.z=(fi-1.5)*-.13;
+          fingers.push(finger);
+        }
+        var thumb = add(new THREE.CapsuleGeometry(.04,.11,5,8),skin,hand,side<0?.1:-.1,-.015,.02);
+        thumb.rotation.z=side<0?-.8:.8;
+        fingers.push(thumb);
+      });
       // Expressive face details are kept subtle and consistent across every chapter.
       var browMat = mat("#30252a");
       for (var browX of [-.2,.2]) { var brow=add(new THREE.BoxGeometry(.17,.035,.045),browMat,person,browX,3.39,.475); brow.rotation.z=browX<0?-.08:.08; }
@@ -389,6 +408,8 @@
         person.position.y=Math.sin(elapsed*1.3)*.025;
         head.rotation.y=Math.sin(elapsed*.55)*.035;
         head.rotation.x=Math.sin(elapsed*.8)*.012;
+        eyePairs.forEach(function(eye,i){eye.position.x=(i===0?-.19:.19)+Math.sin(elapsed*.35)*.006;});
+        fingers.forEach(function(finger,i){finger.rotation.x=(laptop.visible?Math.sin(elapsed*5+i*.3)*.06:0);});
         if(laptop.visible) {
           screenPivot.rotation.x=THREE.MathUtils.damp(screenPivot.rotation.x,-.08,2.2,dt);
           logoGlow.rotation.z=elapsed*.3;
