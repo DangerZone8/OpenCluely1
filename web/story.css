@@ -57,3 +57,17 @@
 @media(max-width:900px){.story-heading{display:block}.story-heading-copy{max-width:550px;margin-top:17px}.story-footer{align-items:flex-start;flex-direction:column}.story-timeline{width:100%;overflow-x:auto;padding-bottom:3px}.story-timeline button{flex:1;justify-content:center}.story-controls{align-self:flex-end}}
 @media(max-width:620px){.story-wrap{width:calc(100% - 30px)}.story-section{padding:68px 0}.story-heading{margin-bottom:27px}.story-stage{border-radius:15px}.story-stage-top{padding:14px 15px;font-size:9px}.story-art-wrap{margin:48px 8px 0;border-radius:9px}.story-art{aspect-ratio:5/4;object-fit:cover}.story-scene-copy{padding:19px 17px 17px;min-height:136px}.story-scene-copy h3{font-size:23px}.story-scene-copy p{font-size:12px}.story-footer{padding:0 14px 16px;gap:13px}.story-timeline{gap:5px}.story-timeline button{min-width:72px;flex-direction:column;gap:4px;padding:7px 6px}.story-timeline button b{font-size:9px}.story-controls button{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.story-stage *,.story-stage *:before,.story-stage *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Real-time 3D scene layer and scroll-driven chapter navigation. */
+.story-art-wrap{min-height:clamp(330px,48vw,720px);background:radial-gradient(ellipse at 50% 40%,#33463c,#101916 72%)}
+.story-art{transition:opacity .5s ease}
+.story-3d-canvas{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;opacity:0;transition:opacity .9s ease}
+.story-3d-ready .story-3d-canvas{opacity:1}
+.story-3d-ready .story-art{opacity:0;pointer-events:none}
+.story-3d-pending .story-3d-canvas{opacity:0}
+.story-3d-ready .story-art-wrap:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(5,10,8,.18),transparent 28%,transparent 78%,rgba(5,10,8,.22))}
+.story-stage{transform-style:preserve-3d}
+.story-stage-top,.story-scene-copy,.story-footer,.story-progress{position:relative;z-index:3}
+.story-section{overscroll-behavior:contain}
+@media(max-width:700px){.story-art-wrap{min-height:330px}.story-3d-canvas{min-height:330px}}
+@media(prefers-reduced-motion:reduce){.story-3d-canvas,.story-art{transition:none!important}}
