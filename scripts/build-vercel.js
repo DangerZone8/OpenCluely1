@@ -27,10 +27,10 @@ if (!fs.existsSync(path.join(outputDir, "index.html"))) {
 const builtIndex = path.join(outputDir, "index.html");
 let html = fs.readFileSync(builtIndex, "utf8");
 if (!html.includes("/story.css")) {
-  html = html.replace("</head>", '  <link rel="stylesheet" href="/story.css">\\n</head>');
+  html = html.replace("</head>", '  <link rel="stylesheet" href="/story.css">\n</head>');
 }
 if (!html.includes("/story.js")) {
-  html = html.replace("</body>", '  <script src="/story.js" defer></script>\\n</body>');
+  html = html.replace("</body>", '  <script src="/story.js" defer></script>\n</body>');
 }
 fs.writeFileSync(builtIndex, html, "utf8");
 for (const asset of ["story.css", "story.js"]) {
