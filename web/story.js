@@ -367,7 +367,7 @@
         workspace.visible=index===3;
         floatingOffer.visible=index===4;
         armL.rotation.z=index===4?-.95:(index===1||index===3?-.08:-.42);
-        armR.rotation.z=index===4?.95:(index===1||index===3?.08:.42);
+        armR.rotation.z=index===4 ? .95 : (index===1 || index===3 ? .08 : .42);
         lampLight.intensity=index===4?5:22;
         confetti.forEach(function(p){p.visible=index===4;});
         scene.background=new THREE.Color(index===4?"#273c50":"#101916");
@@ -397,8 +397,8 @@
         }
         if(interviewer.visible) { interviewerFace.rotation.y=Math.sin(elapsed*1.4)*.04; candidateAvatar.rotation.y=Math.sin(elapsed*1.1)*.035; interviewerAvatar.rotation.y=Math.sin(elapsed*1.3)*.04; }
         if(workspace.visible) { workspace.rotation.y=Math.sin(elapsed*.45)*.018; contextGlow.rotation.z=elapsed*.5; noteBars.forEach(function(bar,i){bar.scale.x=.92+.08*Math.sin(elapsed*1.4+i*.5);}); }
-        if(index===0) { armL.rotation.x=Math.sin(elapsed*1.1)*.025; armR.rotation.x=Math.cos(elapsed*1.1)*.025; }
-        if(index===4) { armL.rotation.x=Math.sin(elapsed*2.8)*.18; armR.rotation.x=Math.cos(elapsed*2.8)*.18; }
+        if(current===0) { armL.rotation.x=Math.sin(elapsed*1.1)*.025; armR.rotation.x=Math.cos(elapsed*1.1)*.025; }
+        if(current===4) { armL.rotation.x=Math.sin(elapsed*2.8)*.18; armR.rotation.x=Math.cos(elapsed*2.8)*.18; }
         if(floatingOffer.visible) { floatingOffer.rotation.y=Math.sin(elapsed*.8)*.06; floatingOffer.position.y=3.3+Math.sin(elapsed*1.4)*.08; }
         confetti.forEach(function(p,i){ if(p.visible){p.position.y=1.5+((elapsed*1.8+i*.37)%5);p.rotation.z+=dt*(i%2?1:-1);} });
         renderer.render(scene,camera);
