@@ -275,6 +275,19 @@
       screenPivot.rotation.x = -1.25;
       var person = new THREE.Group(); scene.add(person); person.position.set(-2.1,0,1.15);
       var torso = add(new THREE.CapsuleGeometry(.68,.9,8,16), hoodie, person,0,1.75,0);
+      // Tailored hoodie silhouette: hood, shoulder seams, pocket and drawstrings.
+      var hood = add(new THREE.TorusGeometry(.39,.13,12,32,Math.PI),mat("#263c53"),person,0,2.48,-.34); hood.rotation.x=Math.PI/2;
+      var hoodPanel = add(new THREE.SphereGeometry(.48,24,16),mat("#2b4058"),person,0,2.72,-.28); hoodPanel.scale.set(.82,.72,.38);
+      var pocket = add(new THREE.BoxGeometry(.78,.34,.09),mat("#293f57"),person,0,1.42,.59); pocket.rotation.x=-.08;
+      var seamMat=mat("#71869a",.86);
+      [-.34,.34].forEach(function(x){var seam=add(new THREE.CylinderGeometry(.012,.012,.72,8),seamMat,person,x,1.78,.61);seam.rotation.z=x<0?-.08:.08;});
+      for(var cordX of [-.12,.12]){var cord=add(new THREE.CylinderGeometry(.018,.018,.35,8),mat("#d0d6cb"),person,cordX,2.18,.59);cord.rotation.z=cordX<0?-.08:.08;}
+      // Seated legs and shoes complete the character silhouette beneath the desk edge.
+      var trouser=mat("#202d3d"), shoeMat=mat("#182027",.52,.08);
+      var legL=add(new THREE.CapsuleGeometry(.22,.88,8,12),trouser,person,-.34,.42,.18);legL.rotation.x=.72;legL.rotation.z=-.08;
+      var legR=add(new THREE.CapsuleGeometry(.22,.88,8,12),trouser,person,.34,.42,.18);legR.rotation.x=.72;legR.rotation.z=.08;
+      var shoeL=add(new THREE.BoxGeometry(.34,.17,.62),shoeMat,person,-.38,.1,.82);shoeL.rotation.y=-.08;
+      var shoeR=add(new THREE.BoxGeometry(.34,.17,.62),shoeMat,person,.38,.1,.82);shoeR.rotation.y=.08;
       var neck = add(new THREE.CylinderGeometry(.19,.22,.32,16), skin, person,0,2.55,0);
       var head = add(new THREE.SphereGeometry(.56,32,24), skin, person,0,3.22,0); head.scale.set(.86,1.08,.9);
       var hairCap = add(new THREE.SphereGeometry(.57,32,20,0,Math.PI*2,0,Math.PI*.58), hair, person,0,3.48,-.03);
@@ -376,7 +389,8 @@
         {cam:[.45,3.75,10.2],look:[.65,3.2,-1.8],person:true,laptop:false,call:false,workspace:true,offer:false},
         {cam:[1.4,4.65,11.6],look:[.4,2.7,-.1],person:true,laptop:false,call:false,workspace:false,offer:true}
       ];
-      var target = sceneTargets[0], elapsed=0, disposed=false;
+      var target = sceneTargets[0], elapsed=0, disposed=false, renderFrame=null, inView=true;
+      var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       function applyScene(index) {
         target=sceneTargets[index]||sceneTargets[0];
         person.visible=index!==2;
@@ -401,36 +415,49 @@
       var resizeObserver = "ResizeObserver" in window ? new ResizeObserver(resize) : null;
       if(resizeObserver) resizeObserver.observe(story3dCanvas.parentElement); else window.addEventListener("resize",resize);
       function render() {
-        if(disposed) return;
+        renderFrame=null;
+        if(disposed||!inView||document.hidden) return;
         var dt=Math.min(clock.getDelta(),.05); elapsed+=dt;
-        camera.position.lerp(new THREE.Vector3(target.cam[0],target.cam[1],target.cam[2]),1-Math.pow(.001,dt));
-        camera.lookAt(target.look[0],target.look[1],target.look[2]);
-        person.position.y=Math.sin(elapsed*1.3)*.025;
-        head.rotation.y=Math.sin(elapsed*.55)*.035;
-        head.rotation.x=Math.sin(elapsed*.8)*.012;
-        eyePairs.forEach(function(eye,i){eye.position.x=(i===0?-.19:.19)+Math.sin(elapsed*.35)*.006;});
-        fingers.forEach(function(finger,i){finger.rotation.x=(laptop.visible?Math.sin(elapsed*5+i*.3)*.06:0);});
-        if(laptop.visible) {
-          screenPivot.rotation.x=THREE.MathUtils.damp(screenPivot.rotation.x,-.08,2.2,dt);
-          logoGlow.rotation.z=elapsed*.3;
-          armL.rotation.x=Math.sin(elapsed*5.2)*.035;
-          armR.rotation.x=Math.cos(elapsed*5.2)*.035;
+        if(!reducedMotion) {
+          camera.position.lerp(new THREE.Vector3(target.cam[0],target.cam[1],target.cam[2]),1-Math.pow(.001,dt));
+          camera.lookAt(target.look[0],target.look[1],target.look[2]);
+          person.position.y=Math.sin(elapsed*1.3)*.025;
+          head.rotation.y=Math.sin(elapsed*.55)*.035;
+          head.rotation.x=Math.sin(elapsed*.8)*.012;
+          eyePairs.forEach(function(eye,i){eye.position.x=(i===0?-.19:.19)+Math.sin(elapsed*.35)*.006;});
+          fingers.forEach(function(finger,i){finger.rotation.x=(laptop.visible?Math.sin(elapsed*5+i*.3)*.06:0);});
+          if(laptop.visible) {
+            screenPivot.rotation.x=THREE.MathUtils.damp(screenPivot.rotation.x,-.08,2.2,dt);
+            logoGlow.rotation.z=elapsed*.3;
+            armL.rotation.x=Math.sin(elapsed*5.2)*.035;
+            armR.rotation.x=Math.cos(elapsed*5.2)*.035;
+          }
+          if(interviewer.visible) { interviewerFace.rotation.y=Math.sin(elapsed*1.4)*.04; candidateAvatar.rotation.y=Math.sin(elapsed*1.1)*.035; interviewerAvatar.rotation.y=Math.sin(elapsed*1.3)*.04; }
+          if(workspace.visible) { workspace.rotation.y=Math.sin(elapsed*.45)*.018; contextGlow.rotation.z=elapsed*.5; noteBars.forEach(function(bar,i){bar.scale.x=.92+.08*Math.sin(elapsed*1.4+i*.5);}); }
+          if(current===0) { armL.rotation.x=Math.sin(elapsed*1.1)*.025; armR.rotation.x=Math.cos(elapsed*1.1)*.025; }
+          if(current===4) { armL.rotation.x=Math.sin(elapsed*2.8)*.18; armR.rotation.x=Math.cos(elapsed*2.8)*.18; }
+          if(floatingOffer.visible) { floatingOffer.rotation.y=Math.sin(elapsed*.8)*.06; floatingOffer.position.y=3.3+Math.sin(elapsed*1.4)*.08; }
+          confetti.forEach(function(p,i){ if(p.visible){p.position.y=1.5+((elapsed*1.8+i*.37)%5);p.rotation.z+=dt*(i%2?1:-1);} });
         }
-        if(interviewer.visible) { interviewerFace.rotation.y=Math.sin(elapsed*1.4)*.04; candidateAvatar.rotation.y=Math.sin(elapsed*1.1)*.035; interviewerAvatar.rotation.y=Math.sin(elapsed*1.3)*.04; }
-        if(workspace.visible) { workspace.rotation.y=Math.sin(elapsed*.45)*.018; contextGlow.rotation.z=elapsed*.5; noteBars.forEach(function(bar,i){bar.scale.x=.92+.08*Math.sin(elapsed*1.4+i*.5);}); }
-        if(current===0) { armL.rotation.x=Math.sin(elapsed*1.1)*.025; armR.rotation.x=Math.cos(elapsed*1.1)*.025; }
-        if(current===4) { armL.rotation.x=Math.sin(elapsed*2.8)*.18; armR.rotation.x=Math.cos(elapsed*2.8)*.18; }
-        if(floatingOffer.visible) { floatingOffer.rotation.y=Math.sin(elapsed*.8)*.06; floatingOffer.position.y=3.3+Math.sin(elapsed*1.4)*.08; }
-        confetti.forEach(function(p,i){ if(p.visible){p.position.y=1.5+((elapsed*1.8+i*.37)%5);p.rotation.z+=dt*(i%2?1:-1);} });
         renderer.render(scene,camera);
-        requestAnimationFrame(render);
+        if(!reducedMotion) renderFrame=requestAnimationFrame(render);
       }
-      applyScene(current); resize(); render();
+      function scheduleRender() {
+        if(disposed||!inView||document.hidden||renderFrame!==null) return;
+        renderFrame=requestAnimationFrame(render);
+      }
+      var storyObserver = "IntersectionObserver" in window ? new IntersectionObserver(function(entries) {
+        inView=entries.some(function(entry){return entry.isIntersecting;});
+        if(inView) scheduleRender();
+        else if(renderFrame!==null){cancelAnimationFrame(renderFrame);renderFrame=null;}
+      },{threshold:.01}) : null;
+      if(storyObserver) storyObserver.observe(story3dCanvas);
+      document.addEventListener("visibilitychange",function(){if(document.hidden&&renderFrame!==null){cancelAnimationFrame(renderFrame);renderFrame=null;}else scheduleRender();});
+      applyScene(current); resize();
+      if(reducedMotion){camera.position.set(target.cam[0],target.cam[1],target.cam[2]);camera.lookAt(target.look[0],target.look[1],target.look[2]);renderer.render(scene,camera);}
+      else scheduleRender();
       section.classList.remove("story-3d-pending"); section.classList.add("story-3d-ready");
-      section._story3d = { applyScene: applyScene };
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        // Keep a still 3D frame for reduced-motion visitors.
-      }
+      section._story3d = { applyScene: function(index){applyScene(index);if(reducedMotion){camera.position.set(target.cam[0],target.cam[1],target.cam[2]);camera.lookAt(target.look[0],target.look[1],target.look[2]);renderer.render(scene,camera);}else scheduleRender();} };
     } catch (error) {
       section.classList.remove("story-3d-pending");
       section.classList.add("story-3d-fallback");
