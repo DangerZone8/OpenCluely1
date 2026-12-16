@@ -275,16 +275,72 @@
       screenPivot.rotation.x = -1.25;
       var person = new THREE.Group(); scene.add(person); person.position.set(-2.1,0,1.15);
       var torso = add(new THREE.CapsuleGeometry(.68,.9,8,16), hoodie, person,0,1.75,0);
+      // Tailored hoodie silhouette: hood, shoulder seams, pocket and drawstrings.
+      var hood = add(new THREE.TorusGeometry(.39,.13,12,32,Math.PI),mat("#263c53"),person,0,2.48,-.34); hood.rotation.x=Math.PI/2;
+      var hoodPanel = add(new THREE.SphereGeometry(.48,24,16),mat("#2b4058"),person,0,2.72,-.28); hoodPanel.scale.set(.82,.72,.38);
+      var pocket = add(new THREE.BoxGeometry(.78,.34,.09),mat("#293f57"),person,0,1.42,.59); pocket.rotation.x=-.08;
+      var seamMat=mat("#71869a",.86);
+      [-.34,.34].forEach(function(x){var seam=add(new THREE.CylinderGeometry(.012,.012,.72,8),seamMat,person,x,1.78,.61);seam.rotation.z=x<0?-.08:.08;});
+      for(var cordX of [-.12,.12]){var cord=add(new THREE.CylinderGeometry(.018,.018,.35,8),mat("#d0d6cb"),person,cordX,2.18,.59);cord.rotation.z=cordX<0?-.08:.08;}
+      // Seated legs and shoes complete the character silhouette beneath the desk edge.
+      var trouser=mat("#202d3d"), shoeMat=mat("#182027",.52,.08);
+      var legL=add(new THREE.CapsuleGeometry(.22,.88,8,12),trouser,person,-.34,.42,.18);legL.rotation.x=.72;legL.rotation.z=-.08;
+      var legR=add(new THREE.CapsuleGeometry(.22,.88,8,12),trouser,person,.34,.42,.18);legR.rotation.x=.72;legR.rotation.z=.08;
+      var shoeL=add(new THREE.BoxGeometry(.34,.17,.62),shoeMat,person,-.38,.1,.82);shoeL.rotation.y=-.08;
+      var shoeR=add(new THREE.BoxGeometry(.34,.17,.62),shoeMat,person,.38,.1,.82);shoeR.rotation.y=.08;
       var neck = add(new THREE.CylinderGeometry(.19,.22,.32,16), skin, person,0,2.55,0);
       var head = add(new THREE.SphereGeometry(.56,32,24), skin, person,0,3.22,0); head.scale.set(.86,1.08,.9);
       var hairCap = add(new THREE.SphereGeometry(.57,32,20,0,Math.PI*2,0,Math.PI*.58), hair, person,0,3.48,-.03);
       var fringe = add(new THREE.BoxGeometry(.72,.2,.24), hair, person,0,3.55,.42);
       var earL = add(new THREE.SphereGeometry(.12,16,12), skin, person,-.49,3.2,0);
       var earR = add(new THREE.SphereGeometry(.12,16,12), skin, person,.49,3.2,0);
-      var eyeMat = mat("#211c1c",.35);
-      for (var eyeX of [-.19,.19]) add(new THREE.SphereGeometry(.045,12,10), eyeMat, person,eyeX,3.27,.48);
-      var armL = add(new THREE.CapsuleGeometry(.15,.95,6,12), hoodie, person,-.76,1.92,.04); armL.rotation.z=-.48;
-      var armR = add(new THREE.CapsuleGeometry(.15,.95,6,12), hoodie, person,.76,1.92,.04); armR.rotation.z=.48;
+      var eyeWhite = mat("#f1e6d8",.42), irisMat = mat("#4b625d",.3), pupilMat = mat("#171d20",.25);
+      var eyePairs = [];
+      for (var eyeX of [-.19,.19]) {
+        add(new THREE.SphereGeometry(.075,16,12),eyeWhite,person,eyeX,3.27,.475);
+        var iris=add(new THREE.SphereGeometry(.039,14,10),irisMat,person,eyeX,3.27,.535);
+        add(new THREE.SphereGeometry(.019,12,8),pupilMat,person,eyeX,3.27,.566);
+        eyePairs.push(iris);
+      }
+      // Articulated arms and hands let the same protagonist visibly type, react and celebrate.
+      var armL = new THREE.Group(); person.add(armL); armL.position.set(-.66,2.12,.08);
+      var armR = new THREE.Group(); person.add(armR); armR.position.set(.66,2.12,.08);
+      var sleeveL = add(new THREE.CapsuleGeometry(.16,.72,8,16),hoodie,armL,-.12,-.34,.02); sleeveL.rotation.z=-.42;
+      var sleeveR = add(new THREE.CapsuleGeometry(.16,.72,8,16),hoodie,armR,.12,-.34,.02); sleeveR.rotation.z=.42;
+      var forearmMat = mat("#bd8062");
+      var forearmL = add(new THREE.CapsuleGeometry(.105,.48,8,12),forearmMat,armL,-.30,-.72,.12); forearmL.rotation.z=-.42;
+      var forearmR = add(new THREE.CapsuleGeometry(.105,.48,8,12),forearmMat,armR,.30,-.72,.12); forearmR.rotation.z=.42;
+      var handL = add(new THREE.SphereGeometry(.14,18,14),skin,armL,-.43,-.98,.18); handL.scale.set(1,.72,1.2);
+      var handR = add(new THREE.SphereGeometry(.14,18,14),skin,armR,.43,-.98,.18); handR.scale.set(1,.72,1.2);
+      // Individually modelled fingers add readable hand silhouettes during typing and celebration.
+      var fingers = [];
+      [-1,1].forEach(function(side) {
+        var hand = side < 0 ? handL : handR;
+        for (var fi=0;fi<4;fi++) {
+          var finger = add(new THREE.CapsuleGeometry(.035,.13,5,8),skin,hand,(fi-1.5)*.065,-.09,.08);
+          finger.rotation.z=(fi-1.5)*-.13;
+          fingers.push(finger);
+        }
+        var thumb = add(new THREE.CapsuleGeometry(.04,.11,5,8),skin,hand,side<0?.1:-.1,-.015,.02);
+        thumb.rotation.z=side<0?-.8:.8;
+        fingers.push(thumb);
+      });
+      // Expressive face details are kept subtle and consistent across every chapter.
+      var browMat = mat("#30252a");
+      for (var browX of [-.2,.2]) { var brow=add(new THREE.BoxGeometry(.17,.035,.045),browMat,person,browX,3.39,.475); brow.rotation.z=browX<0?-.08:.08; }
+      var nose = add(new THREE.SphereGeometry(.075,14,12),skin,person,0,3.12,.52); nose.scale.set(.72,1,1.05);
+      var mouth = add(new THREE.BoxGeometry(.17,.025,.025),mat("#8c4d48"),person,0,2.99,.49);
+      var hoodieZip = add(new THREE.CylinderGeometry(.012,.012,.9,8),mat("#a9bdba",.4,.45),person,0,1.73,.61);
+      // Warm lived-in room dressing: lamp, books, plant, phone and a soft pool of light.
+      var lampBase=add(new THREE.CylinderGeometry(.34,.4,.09,32),metal,scene,-4.05,1.2,-1.25);
+      var lampStem=add(new THREE.CylinderGeometry(.045,.06,1.05,16),metal,scene,-4.05,1.72,-1.25);
+      var lampShade=add(new THREE.ConeGeometry(.48,.62,32,1,true),mat("#d8c79e",.48),scene,-4.05,2.48,-1.25); lampShade.rotation.x=Math.PI;
+      var lampLight=new THREE.PointLight("#ffd69a",22,8); lampLight.position.set(-4.05,2.2,-1.2); scene.add(lampLight);
+      var bookMat=mat("#9b5948"); for(var bi=0;bi<3;bi++){var book=add(new THREE.BoxGeometry(.42,.09,.62),bi%2?dark:bookMat,scene,-3.55+bi*.08,1.22+bi*.1,-.72);}
+      var phone=add(new THREE.BoxGeometry(.34,.055,.62),dark,scene,3.5,1.2,.55); phone.rotation.y=-.18;
+      var phoneScreen=add(new THREE.PlaneGeometry(.28,.54),mat("#9bdc9b",.3),scene,3.5,1.232,.55); phoneScreen.rotation.x=-Math.PI/2; phoneScreen.rotation.z=-.18;
+      var plantPot=add(new THREE.CylinderGeometry(.25,.19,.42,24),mat("#a86e4c"),scene,4.25,1.35,-2.9);
+      for(var leafI=0;leafI<7;leafI++){var leaf=add(new THREE.SphereGeometry(.12,12,10),mat("#4b8b62"),scene,4.25+Math.cos(leafI)*.28,1.75+(leafI%3)*.18,-2.9+Math.sin(leafI)*.22);leaf.scale.set(.65,1.8,.55);leaf.rotation.z=Math.cos(leafI)*.5;}
       var chair = new THREE.Group(); scene.add(chair); chair.position.set(-2.1,0,2.05);
       add(new THREE.BoxGeometry(1.5,1.7,.22), dark, chair,0,1.2,-.3);
       add(new THREE.BoxGeometry(1.55,.22,1.3), dark, chair,0,.48,.1);
@@ -293,6 +349,31 @@
       var interviewerFace = add(new THREE.SphereGeometry(.42,24,18), mat("#d9a27f"), interviewer,0,.35,.12);
       add(new THREE.SphereGeometry(.44,24,18,0,Math.PI*2,0,Math.PI*.6), hair, interviewer,0,.55,.1);
       var interviewerBody = add(new THREE.CapsuleGeometry(.48,.55,6,12), mat("#607c70"), interviewer,0,-.55,.1);
+      // Full 3D interview and product windows, rather than a distant floating head.
+      var callWindow = new THREE.Group(); scene.add(callWindow); callWindow.position.set(.7,3.35,-2.35);
+      add(new THREE.BoxGeometry(6.5,3.75,.16),mat("#b7c8bd",.3,.55),callWindow,0,0,0);
+      add(new THREE.BoxGeometry(6.25,3.5,.08),mat("#101d25",.4),callWindow,0,0,.12);
+      add(new THREE.BoxGeometry(6.1,.36,.04),mat("#233a3c"),callWindow,0,1.48,.19);
+      add(new THREE.SphereGeometry(.055,12,10),lime,callWindow,-2.85,1.48,.23);
+      var callTileMat=mat("#2b4147");
+      add(new THREE.BoxGeometry(2.75,2.25,.045),callTileMat,callWindow,-1.52,-.05,.2);
+      add(new THREE.BoxGeometry(2.75,2.25,.045),mat("#314b42"),callWindow,1.52,-.05,.2);
+      var candidateAvatar=add(new THREE.SphereGeometry(.48,24,18),skin,callWindow,-1.52,.18,.34);
+      var candidateHair=add(new THREE.SphereGeometry(.49,24,18,0,Math.PI*2,0,Math.PI*.58),hair,callWindow,-1.52,.4,.32);
+      add(new THREE.CapsuleGeometry(.48,.45,6,12),hoodie,callWindow,-1.52,-.75,.32);
+      var interviewerAvatar=add(new THREE.SphereGeometry(.48,24,18),mat("#d9a27f"),callWindow,1.52,.18,.34);
+      add(new THREE.SphereGeometry(.49,24,18,0,Math.PI*2,0,Math.PI*.58),hair,callWindow,1.52,.4,.32);
+      add(new THREE.CapsuleGeometry(.48,.45,6,12),mat("#607c70"),callWindow,1.52,-.75,.32);
+      // Slickly workspace is a floating layered glass dashboard with animated context cards.
+      var workspace = new THREE.Group(); scene.add(workspace); workspace.position.set(.65,3.25,-2.25);
+      add(new THREE.BoxGeometry(6.4,3.8,.14),mat("#9bb7a7",.25,.5),workspace,0,0,0);
+      add(new THREE.BoxGeometry(6.16,3.56,.08),mat("#10211c",.32),workspace,0,0,.12);
+      add(new THREE.BoxGeometry(6.1,.42,.05),mat("#1c3529"),workspace,0,1.52,.19);
+      add(new THREE.BoxGeometry(3.55,2.55,.05),mat("#20362c"),workspace,-1.15,-.15,.2);
+      add(new THREE.BoxGeometry(1.95,1.05,.05),mat("#294a34"),workspace,1.85,.72,.2);
+      add(new THREE.BoxGeometry(1.95,1.12,.05),mat("#1c3d32"),workspace,1.85,-.72,.2);
+      var noteBars=[]; for(var ni=0;ni<6;ni++){noteBars.push(add(new THREE.BoxGeometry(2.8-(ni%3)*.22,.045,.025),mat(ni===0?"#baff73":"#6b8d76"),workspace,-1.35,.65-ni*.25,.26));}
+      var contextGlow=add(new THREE.TorusGeometry(.22,.055,10,32),lime,workspace,1.18,.72,.28);
       var floatingOffer = new THREE.Group(); scene.add(floatingOffer); floatingOffer.position.set(2.8,3.3,-1.5);
       var offer = add(new THREE.BoxGeometry(2.4,2.7,.12), mat("#efffe5",.4), floatingOffer,0,0,0);
       var offerCheck = add(new THREE.TorusGeometry(.34,.08,12,36), mat("#3e9c58"), floatingOffer,0,.55,.1);
@@ -302,19 +383,25 @@
         piece.visible=false; confetti.push(piece);
       }
       var sceneTargets = [
-        {cam:[0,4.1,13],look:[0,2.1,0],person:true,laptop:false,call:false,offer:false},
-        {cam:[.5,3.7,10.4],look:[.1,2,0],person:true,laptop:true,call:false,offer:false},
-        {cam:[1.2,4.2,11.8],look:[.7,2.7,-.7],person:true,laptop:false,call:true,offer:false},
-        {cam:[.5,3.6,9.7],look:[.3,2.3,-.1],person:true,laptop:true,call:false,offer:false},
-        {cam:[1.4,4.6,11.5],look:[.3,2.7,-.1],person:true,laptop:false,call:false,offer:true}
+        {cam:[0,4.15,13.4],look:[0,2.1,0],person:true,laptop:false,call:false,workspace:false,offer:false},
+        {cam:[.35,3.8,10.1],look:[.1,2.2,-.1],person:true,laptop:true,call:false,workspace:false,offer:false},
+        {cam:[.7,4.05,10.8],look:[.7,3.25,-1.8],person:false,laptop:false,call:true,workspace:false,offer:false},
+        {cam:[.45,3.75,10.2],look:[.65,3.2,-1.8],person:true,laptop:false,call:false,workspace:true,offer:false},
+        {cam:[1.4,4.65,11.6],look:[.4,2.7,-.1],person:true,laptop:false,call:false,workspace:false,offer:true}
       ];
-      var target = sceneTargets[0], elapsed=0, disposed=false;
+      var target = sceneTargets[0], elapsed=0, disposed=false, renderFrame=null, inView=true;
+      var reducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       function applyScene(index) {
         target=sceneTargets[index]||sceneTargets[0];
         person.visible=index!==2;
         laptop.visible=index===1||index===3;
         interviewer.visible=index===2;
+        callWindow.visible=index===2;
+        workspace.visible=index===3;
         floatingOffer.visible=index===4;
+        armL.rotation.z=index===4?-.95:(index===1||index===3?-.08:-.42);
+        armR.rotation.z=index===4 ? .95 : (index===1 || index===3 ? .08 : .42);
+        lampLight.intensity=index===4?5:22;
         confetti.forEach(function(p){p.visible=index===4;});
         scene.background=new THREE.Color(index===4?"#273c50":"#101916");
         scene.fog.color.copy(scene.background);
@@ -328,31 +415,56 @@
       var resizeObserver = "ResizeObserver" in window ? new ResizeObserver(resize) : null;
       if(resizeObserver) resizeObserver.observe(story3dCanvas.parentElement); else window.addEventListener("resize",resize);
       function render() {
-        if(disposed) return;
+        renderFrame=null;
+        if(disposed||!inView||document.hidden) return;
         var dt=Math.min(clock.getDelta(),.05); elapsed+=dt;
-        camera.position.lerp(new THREE.Vector3(target.cam[0],target.cam[1],target.cam[2]),1-Math.pow(.001,dt));
-        camera.lookAt(target.look[0],target.look[1],target.look[2]);
-        person.position.y=Math.sin(elapsed*1.3)*.025;
-        head.rotation.y=Math.sin(elapsed*.55)*.035;
-        if(laptop.visible) { screenPivot.rotation.x=THREE.MathUtils.damp(screenPivot.rotation.x,-.08,2.2,dt); logoGlow.rotation.z=elapsed*.3; }
-        if(interviewer.visible) interviewerFace.rotation.y=Math.sin(elapsed*1.4)*.04;
-        if(floatingOffer.visible) { floatingOffer.rotation.y=Math.sin(elapsed*.8)*.06; floatingOffer.position.y=3.3+Math.sin(elapsed*1.4)*.08; }
-        confetti.forEach(function(p,i){ if(p.visible){p.position.y=1.5+((elapsed*1.8+i*.37)%5);p.rotation.z+=dt*(i%2?1:-1);} });
+        if(!reducedMotion) {
+          camera.position.lerp(new THREE.Vector3(target.cam[0],target.cam[1],target.cam[2]),1-Math.pow(.001,dt));
+          camera.lookAt(target.look[0],target.look[1],target.look[2]);
+          person.position.y=Math.sin(elapsed*1.3)*.025;
+          head.rotation.y=Math.sin(elapsed*.55)*.035;
+          head.rotation.x=Math.sin(elapsed*.8)*.012;
+          eyePairs.forEach(function(eye,i){eye.position.x=(i===0?-.19:.19)+Math.sin(elapsed*.35)*.006;});
+          fingers.forEach(function(finger,i){finger.rotation.x=(laptop.visible?Math.sin(elapsed*5+i*.3)*.06:0);});
+          if(laptop.visible) {
+            screenPivot.rotation.x=THREE.MathUtils.damp(screenPivot.rotation.x,-.08,2.2,dt);
+            logoGlow.rotation.z=elapsed*.3;
+            armL.rotation.x=Math.sin(elapsed*5.2)*.035;
+            armR.rotation.x=Math.cos(elapsed*5.2)*.035;
+          }
+          if(interviewer.visible) { interviewerFace.rotation.y=Math.sin(elapsed*1.4)*.04; candidateAvatar.rotation.y=Math.sin(elapsed*1.1)*.035; interviewerAvatar.rotation.y=Math.sin(elapsed*1.3)*.04; }
+          if(workspace.visible) { workspace.rotation.y=Math.sin(elapsed*.45)*.018; contextGlow.rotation.z=elapsed*.5; noteBars.forEach(function(bar,i){bar.scale.x=.92+.08*Math.sin(elapsed*1.4+i*.5);}); }
+          if(current===0) { armL.rotation.x=Math.sin(elapsed*1.1)*.025; armR.rotation.x=Math.cos(elapsed*1.1)*.025; }
+          if(current===4) { armL.rotation.x=Math.sin(elapsed*2.8)*.18; armR.rotation.x=Math.cos(elapsed*2.8)*.18; }
+          if(floatingOffer.visible) { floatingOffer.rotation.y=Math.sin(elapsed*.8)*.06; floatingOffer.position.y=3.3+Math.sin(elapsed*1.4)*.08; }
+          confetti.forEach(function(p,i){ if(p.visible){p.position.y=1.5+((elapsed*1.8+i*.37)%5);p.rotation.z+=dt*(i%2?1:-1);} });
+        }
         renderer.render(scene,camera);
-        requestAnimationFrame(render);
+        if(!reducedMotion) renderFrame=requestAnimationFrame(render);
       }
-      applyScene(current); resize(); render();
+      function scheduleRender() {
+        if(disposed||!inView||document.hidden||renderFrame!==null) return;
+        renderFrame=requestAnimationFrame(render);
+      }
+      var storyObserver = "IntersectionObserver" in window ? new IntersectionObserver(function(entries) {
+        inView=entries.some(function(entry){return entry.isIntersecting;});
+        if(inView) scheduleRender();
+        else if(renderFrame!==null){cancelAnimationFrame(renderFrame);renderFrame=null;}
+      },{threshold:.01}) : null;
+      if(storyObserver) storyObserver.observe(story3dCanvas);
+      document.addEventListener("visibilitychange",function(){if(document.hidden&&renderFrame!==null){cancelAnimationFrame(renderFrame);renderFrame=null;}else scheduleRender();});
+      applyScene(current); resize();
+      if(reducedMotion){camera.position.set(target.cam[0],target.cam[1],target.cam[2]);camera.lookAt(target.look[0],target.look[1],target.look[2]);renderer.render(scene,camera);}
+      else scheduleRender();
       section.classList.remove("story-3d-pending"); section.classList.add("story-3d-ready");
-      section._story3d = { applyScene: applyScene };
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        // Keep a still 3D frame for reduced-motion visitors.
-      }
+      section._story3d = { applyScene: function(index){applyScene(index);if(reducedMotion){camera.position.set(target.cam[0],target.cam[1],target.cam[2]);camera.lookAt(target.look[0],target.look[1],target.look[2]);renderer.render(scene,camera);}else scheduleRender();} };
     } catch (error) {
       section.classList.remove("story-3d-pending");
       section.classList.add("story-3d-fallback");
     }
   }
   import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js")
+    .catch(function () { return import("https://unpkg.com/three@0.170.0/build/three.module.js"); })
     .then(function (THREE) { boot3DStory(THREE); })
     .catch(function () { section.classList.remove("story-3d-pending"); section.classList.add("story-3d-fallback"); });
 
