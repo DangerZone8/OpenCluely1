@@ -184,7 +184,7 @@
       if (active) step.setAttribute("aria-current", "step");
       else step.removeAttribute("aria-current");
     });
-    scenes.forEach(function (scene) { scene.classList.toggle("is-active", Number(scene.getAttribute("data-story-scene")) === current); });
+    scenes.forEach(function (scene) { scene.classList.toggle("is-active", Number(scene.getAttribute("data-story-scene")) === current); });\n    if (section._story3d) section._story3d.applyScene(current);
     number.textContent = String(current + 1).padStart(2, "0");
     kicker.textContent = copy[current][0];
     title.textContent = copy[current][1];
