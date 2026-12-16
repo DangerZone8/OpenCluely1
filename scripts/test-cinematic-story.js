@@ -13,11 +13,22 @@ const js = fs.readFileSync(path.join(output, "story.js"), "utf8");
 const css = fs.readFileSync(path.join(output, "story.css"), "utf8");
 assert.match(html, /<link rel="stylesheet" href="\/story\.css">/);
 assert.match(html, /<script src="\/story\.js" defer><\/script>/);
-assert.match(js, /data-story-scene="4"/);
-assert.match(js, /data-story-next/);
-assert.match(js, /Use assistance only where the interview rules allow it/);
+for (let scene = 0; scene < 5; scene++) {
+  assert.ok(js.includes('data-story-scene="' + scene + '"'), "Missing illustrated scene " + scene);
+}
+assert.match(js, /<svg class="story-art"/);
+assert.match(js, /One more thing to prepare for/);
+assert.match(js, /Meet your new workspace/);
+assert.match(js, /The interview begins/);
+assert.match(js, /Keep your thoughts together/);
+assert.match(js, /JOB OFFER!/);
+assert.match(js, /data-story-pause/);
+assert.match(js, /setInterval/);
+assert.match(js, /prefers-reduced-motion/);
+assert.match(css, /perspective:1600px/);
+assert.match(css, /story-laptop-rise/);
+assert.match(css, /story-celebrate/);
 assert.match(css, /prefers-reduced-motion:reduce/);
-assert.match(css, /story-laptop-open/);
 assert.ok(fs.existsSync(path.join(output, "story.js")));
 assert.ok(fs.existsSync(path.join(output, "story.css")));
-console.log("Cinematic story build test passed: assets copied, injected once, accessible controls and reduced-motion styles present.");
+console.log("Cinematic story test passed: five coherent SVG story scenes, auto-play/pause/navigation, 3D transitions, and reduced-motion support.");
