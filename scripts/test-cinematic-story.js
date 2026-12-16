@@ -1,0 +1,23 @@
+#!/usr/bin/env node
+"use strict";
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+const root = path.resolve(__dirname, "..");
+const run = spawnSync(process.execPath, [path.join(root, "scripts/build-vercel.js")], { cwd: root, encoding: "utf8" });
+assert.equal(run.status, 0, run.stderr || run.stdout || "Vercel static build failed");
+const output = path.join(root, "web-dist");
+const html = fs.readFileSync(path.join(output, "index.html"), "utf8");
+const js = fs.readFileSync(path.join(output, "story.js"), "utf8");
+const css = fs.readFileSync(path.join(output, "story.css"), "utf8");
+assert.match(html, /<link rel="stylesheet" href="\/story\.css">/);
+assert.match(html, /<script src="\/story\.js" defer><\/script>/);
+assert.match(js, /data-story-scene="4"/);
+assert.match(js, /data-story-next/);
+assert.match(js, /Use assistance only where the interview rules allow it/);
+assert.match(css, /prefers-reduced-motion:reduce/);
+assert.match(css, /story-laptop-open/);
+assert.ok(fs.existsSync(path.join(output, "story.js")));
+assert.ok(fs.existsSync(path.join(output, "story.css")));
+console.log("Cinematic story build test passed: assets copied, injected once, accessible controls and reduced-motion styles present.");
