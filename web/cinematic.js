@@ -29,18 +29,27 @@ for(let i=0;i<4;i++)box(hinge,"screen-line",[1.15-i*.11,.024,.02],[-.16,.98-i*.1
 const laptopAngle=0.18;hinge.rotation.x=laptopAngle;
 const deskbook=box(scene,"closed-notebook",[1.25,.09,.9],[2.0,1.2,-.15],mat("#9c705b"));box(scene,"book-pages",[1.14,.035,.82],[2.0,1.247,-.15],mat("#d6cbb3"));box(scene,"mug",[.45,.5,.45],[2.0,1.49,-.9],mat("#d5d3c5"));cylinder(scene,"mug-inner",.16,.16,.02,[2,1.75,-.9],mat("#171917"));
 const chairMat=mat("#303934",.42,.15);for(const cx of [-.47,.47]){const rail=cylinder(scene,"chair-back-rail",.045,.045,1.0,[-.15+cx,.88,1.95],chairMat,12);rail.rotation.x=.12}const chairTop=cylinder(scene,"chair-top-rail",.055,.055,1.0,[-.15,1.42,1.95],chairMat,12);chairTop.rotation.z=Math.PI/2;box(scene,"chair-seat",[1.05,.14,.88],[-.15,.4,1.85],mat("#292f2b"));
-const student=new THREE.Group();student.position.set(.62,0,1.13);student.rotation.y=Math.PI;scene.add(student);
-const torsoProfile=[[0,0],[.27,0],[.38,.07],[.42,.2],[.45,.48],[.43,.78],[.37,1.02],[.26,1.17],[.17,1.24],[0,1.24]].map(([r,y])=>new THREE.Vector2(r,y));
-const body=new THREE.Mesh(new THREE.LatheGeometry(torsoProfile,36),shirt);body.name="student-sweater";body.position.set(0,.56,.02);body.castShadow=true;student.add(body);
-const hood=sphere(student,"hood",.38,[0,1.84,-.17],shirt,24);hood.scale.set(1.08,.82,.8);
-const head=sphere(student,"student-head",.34,[0,2.12,-.02],mat("#805b46"),32);head.scale.set(.94,1.08,.96);
-const hair=sphere(student,"hair",.385,[0,2.35,-.04],mat("#24211e"),32);hair.scale.set(1,.57,1.04);
-const backHair=sphere(student,"back-hair",.3,[0,2.14,-.25],mat("#24211e"),24);backHair.scale.set(1,.77,.65);
-const shoulder=sphere(student,"hoodie-shoulders",.44,[0,1.61,.03],shirt,24);shoulder.scale.set(1.2,.55,.78);
-for(const x of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.63,6,20),shirt);arm.name="hoodie-sleeve";arm.position.set(x*.49,1.35,-.25);arm.rotation.z=x*.3;arm.rotation.x=-.52;arm.castShadow=true;student.add(arm);const cuff=sphere(student,"hoodie-cuff",.11,[x*.61,1.08,-.52],shirt,18);cuff.scale.set(1,.7,1.15);const hand=sphere(student,"hand",.09,[x*.59,1.055,-.63],mat("#805b46"),18);hand.scale.set(.92,.7,1.08)}
-for(const x of [-.28,.28]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.6,6,20),pants);leg.name="student-leg";leg.position.set(x,.5,.58);leg.rotation.x=Math.PI/2-.18;leg.castShadow=true;student.add(leg)}
-
-
+const student=new THREE.Group();student.position.set(.68,0,1.12);scene.add(student);
+const silhouetteShape=new THREE.Shape();
+silhouetteShape.moveTo(-.46,.08);
+silhouetteShape.bezierCurveTo(-.65,.35,-.66,1.12,-.56,1.46);
+silhouetteShape.bezierCurveTo(-.52,1.66,-.34,1.74,-.29,1.88);
+silhouetteShape.bezierCurveTo(-.51,2.06,-.49,2.62,-.23,2.82);
+silhouetteShape.bezierCurveTo(.02,3.02,.41,2.77,.43,2.38);
+silhouetteShape.bezierCurveTo(.44,2.13,.32,1.96,.28,1.83);
+silhouetteShape.bezierCurveTo(.5,1.72,.61,1.56,.6,1.34);
+silhouetteShape.bezierCurveTo(.83,1.2,1.04,1.12,1.2,.98);
+silhouetteShape.bezierCurveTo(1.3,.89,1.24,.77,1.12,.8);
+silhouetteShape.bezierCurveTo(.83,.92,.56,1.04,.36,1.07);
+silhouetteShape.bezierCurveTo(.39,.75,.54,.42,.67,.22);
+silhouetteShape.bezierCurveTo(.36,.04,-.02,.03,-.46,.08);
+const silhouetteMat=new THREE.MeshStandardMaterial({color:"#162019",roughness:.92,metalness:.02,emissive:"#101610",emissiveIntensity:.22});
+const silhouetteMesh=new THREE.Mesh(new THREE.ExtrudeGeometry(silhouetteShape,{depth:.22,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.045,bevelThickness:.04}),silhouetteMat);
+silhouetteMesh.name="student-cinematic-silhouette";silhouetteMesh.position.z=.92;silhouetteMesh.castShadow=true;silhouetteMesh.receiveShadow=true;student.add(silhouetteMesh);
+const hairMass=sphere(student,"hair-silhouette",.32,[.03,2.67,1.04],mat("#111611",.94),24);hairMass.scale.set(1.18,.5,.68);
+const kneeMat=mat("#202923",.88,.03,"#151c17",.1);
+for(const x of [-.28,.28]){const knee=new THREE.Mesh(new THREE.CapsuleGeometry(.18,.5,6,20),kneeMat);knee.name="student-knee";knee.position.set(x,.43,1.52);knee.rotation.x=Math.PI/2-.12;knee.castShadow=true;student.add(knee)}
+const rimLight=new THREE.PointLight("#b5d783",18,8,2);rimLight.position.set(1.1,3.7,-1.8);scene.add(rimLight);
 const interview= new THREE.Group();interview.position.set(4.25,0,-.15);scene.add(interview);
 box(interview,"interview-desk",[2.9,.14,1.45],[0,1.05,-.18],mat("#453c31"));for(const x of [-1.2,1.2])box(interview,"interview-table-leg",[.12,1,.12],[x,.5,-.18],mat("#332d26"));
 const interviewer= new THREE.Group();interviewer.position.set(0,0,-.78);interview.add(interviewer);sphere(interviewer,"interviewer-head",.43,[0,2.14,0],mat("#916b55"),20);const ihair=sphere(interviewer,"interviewer-hair",.45,[0,2.4,-.04],mat("#3b302b"),20);ihair.scale.set(1,.55,1.04);const ibody=box(interviewer,"interviewer-jacket",[1.15,1.26,.58],[0,1.18,.02],mat("#293c36"));for(const x of [-.46,.46]){const a=cylinder(interviewer,"interviewer-arm",.15,.19,.78,[x,1.25,.1],mat("#293c36"));a.rotation.z=x<0?-.2:.2}
