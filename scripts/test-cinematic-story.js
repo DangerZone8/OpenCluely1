@@ -50,10 +50,11 @@ assert.match(css, /story-celebrate/);
 assert.match(css, /prefers-reduced-motion:reduce/);
 assert.ok(fs.existsSync(path.join(output, "story.js")));
 assert.ok(fs.existsSync(path.join(output, "story.css")));
-console.log("Cinematic story test passed: five coherent SVG story scenes, auto-play/pause/navigation, 3D transitions, and reduced-motion support.");
+
 
 assert.match(css, /story-aurora-drift/);
 assert.match(css, /story-light-sweep/);
 assert.match(css, /story-tilt-x/);
 assert.match(js, /pointermove/);
 assert.match(js, /prefers-reduced-motion/);
+console.log("Cinematic story test passed: five coherent SVG story scenes, auto-play/pause/navigation, 3D transitions, and reduced-motion support.");
