@@ -158,6 +158,27 @@
   if (hero && hero.parentNode) hero.parentNode.insertBefore(section, hero.nextSibling);
   else document.querySelector("main")?.prepend(section);
 
+  // Subtle pointer parallax adds a sense of physical depth without hijacking scroll.
+  var storyStage = section.querySelector(".story-stage");
+  if (storyStage && window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches &&
+      !(window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    storyStage.addEventListener("pointermove", function(event) {
+      var rect = storyStage.getBoundingClientRect();
+      var px = (event.clientX - rect.left) / rect.width;
+      var py = (event.clientY - rect.top) / rect.height;
+      storyStage.style.setProperty("--story-pointer-x", (px * 100) + "%");
+      storyStage.style.setProperty("--story-pointer-y", (py * 100) + "%");
+      storyStage.style.setProperty("--story-tilt-x", ((.5 - py) * 1.35) + "deg");
+      storyStage.style.setProperty("--story-tilt-y", ((px - .5) * 1.8) + "deg");
+    });
+    storyStage.addEventListener("pointerleave", function() {
+      storyStage.style.setProperty("--story-tilt-x", "0deg");
+      storyStage.style.setProperty("--story-tilt-y", "0deg");
+      storyStage.style.setProperty("--story-pointer-x", "50%");
+      storyStage.style.setProperty("--story-pointer-y", "48%");
+    });
+  }
+
   var steps = Array.prototype.slice.call(section.querySelectorAll("[data-story-step]"));
   var scenes = Array.prototype.slice.call(section.querySelectorAll("[data-story-scene]"));
   var progress = section.querySelector(".story-progress span");
