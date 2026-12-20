@@ -20,23 +20,26 @@ for(let i=0;i<8;i++){const star=sphere(scene,"night-star",.018,[-5.05+(i%4)*.9,2
 box(scene,"window-mullion-v",[.08,2.6,.08],[-3.7,3,-4.2],roomTrim);box(scene,"window-mullion-h",[3.4,.08,.08],[-3.7,3,-4.2],roomTrim);
 const desk=box(scene,"desk-top",[5.3,.18,2.45],[0,1.06,0],wood);for(const x of [-2.25,2.25])for(const z of [-.85,.85])box(scene,"desk-leg",[.12,1.03,.12],[x,.48,z],darkWood);
 const lamp=cylinder(scene,"lamp-base",.38,.38,.08,[-2.1,1.2,-.3],metal);const stem=cylinder(scene,"lamp-stem",.045,.045,.72,[-2.1,1.58,-.3],metal,12);stem.rotation.z=-.24;const shade=cylinder(scene,"lamp-shade",.34,.2,.25,[-2.28,1.95,-.3],mat("#c6ae79",.55,.2));shade.rotation.z=-.24;const bulb=sphere(scene,"lamp-bulb",.1,[-2.36,1.82,-.27],lightMat,12);
-const laptop=new THREE.Group();laptop.position.set(0,1.17,-.26);scene.add(laptop);box(laptop,"laptop-base",[2.45,.11,1.55],[0,0,0],metal);box(laptop,"keyboard",[2.1,.025,1.0],[0,.067,.09],mat("#3b4440",.55,.2));box(laptop,"trackpad",[.55,.018,.37],[0,.084,.51],mat("#68716a",.4,.3));
-const hinge=new THREE.Group();hinge.position.set(0,.08,-.72);laptop.add(hinge);const lid=box(hinge,"laptop-lid",[2.45,1.55,.11],[0,.775,0],metal);box(hinge,"laptop-screen",[2.27,1.37,.025],[0,.775,.067],mat("#101710",.3,.1));box(hinge,"screen-glow",[2.12,1.22,.018],[0,.775,.088],screenMat);box(hinge,"screen-topbar",[2.12,.12,.02],[0,1.29,.103],mat("#243023"));
-for(let i=0;i<4;i++)box(hinge,"screen-line",[1.2-i*.13,.035,.02],[-.18,1.05-i*.19,.108],mat(i===0?"#d6ef8d":"#789067",.5,0,i===0?"#d6ef8d":"#789067",.12));
+const laptop=new THREE.Group();laptop.position.set(.72,1.17,-.26);scene.add(laptop);box(laptop,"laptop-base",[2.45,.11,1.55],[0,0,0],metal);box(laptop,"keyboard",[2.1,.025,1.0],[0,.067,.09],mat("#3b4440",.55,.2));box(laptop,"trackpad",[.55,.018,.37],[0,.084,.51],mat("#68716a",.4,.3));
+const hinge=new THREE.Group();hinge.position.set(0,.08,-.72);laptop.add(hinge);const lid=box(hinge,"laptop-lid",[2.45,1.55,.11],[0,.775,0],metal);box(hinge,"laptop-screen",[2.27,1.37,.025],[0,.775,.067],mat("#101710",.3,.1));box(hinge,"screen-glow",[2.12,1.22,.018],[0,.775,.088],screenMat);box(hinge,"screen-topbar",[2.12,.12,.02],[0,1.29,.103],mat("#202820"));
+for(let i=0;i<5;i++)box(hinge,"screen-nav",[.14,.045,.02],[-.8+i*.21,1.29,.116],mat(i===0?"#d6ef8d":"#687362",.5,0,i===0?"#d6ef8d":"#687362",.1));
+box(hinge,"screen-context-card",[1.72,.2,.02],[-.08,1.08,.108],mat("#202b21",.55,0,"#33482d",.12));
+box(hinge,"screen-chat-card",[1.72,.34,.02],[-.08,.72,.108],mat("#192119",.6,0,"#243222",.1));
+for(let i=0;i<4;i++)box(hinge,"screen-line",[1.15-i*.11,.024,.02],[-.16,.98-i*.12,.122],mat(i===0?"#cbe985":"#71816a",.5,0,i===0?"#cbe985":"#71816a",.1));
 const laptopAngle=0.18;hinge.rotation.x=laptopAngle;
 const deskbook=box(scene,"closed-notebook",[1.25,.09,.9],[2.0,1.2,-.15],mat("#9c705b"));box(scene,"book-pages",[1.14,.035,.82],[2.0,1.247,-.15],mat("#d6cbb3"));box(scene,"mug",[.45,.5,.45],[2.0,1.49,-.9],mat("#d5d3c5"));cylinder(scene,"mug-inner",.16,.16,.02,[2,1.75,-.9],mat("#171917"));
 const chairMat=mat("#303934",.42,.15);for(const cx of [-.47,.47]){const rail=cylinder(scene,"chair-back-rail",.045,.045,1.0,[-.15+cx,.88,1.95],chairMat,12);rail.rotation.x=.12}const chairTop=cylinder(scene,"chair-top-rail",.055,.055,1.0,[-.15,1.42,1.95],chairMat,12);chairTop.rotation.z=Math.PI/2;box(scene,"chair-seat",[1.05,.14,.88],[-.15,.4,1.85],mat("#292f2b"));
-const student=new THREE.Group();student.position.set(-.2,0,1.13);scene.add(student);
-const bodyGeo=new THREE.CapsuleGeometry(.39,.54,7,24);const body=new THREE.Mesh(bodyGeo,shirt);body.name="student-sweater";body.scale.set(1.35,1.14,.88);body.position.set(0,1.3,.02);body.castShadow=true;student.add(body);
-const shoulder=sphere(student,"hoodie-shoulders",.53,[0,1.62,.02],shirt,24);shoulder.scale.set(1.22,.64,.86);
-const hood=sphere(student,"hood",.39,[0,1.88,-.03],shirt,20);hood.scale.set(1,.85,.92);
-const head=sphere(student,"student-head",.37,[0,2.13,.01],skin,32);head.scale.set(.92,1.1,.94);
-const hair=sphere(student,"hair",.385,[0,2.38,-.03],mat("#28241f"),32);hair.scale.set(1,.58,1.03);
-const fringe=sphere(student,"hair-fringe",.25,[0,2.4,.27],mat("#28241f"),20);fringe.scale.set(1,.46,.55);
-for(const x of [-1,1]){const ear=sphere(student,"ear",.075,[x*.35,2.12,.02],skin,14);const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(.14,.58,6,18),shirt);sleeve.name="hoodie-sleeve";sleeve.position.set(x*.54,1.34,-.16);sleeve.rotation.z=x*.34;sleeve.rotation.x=-.26;sleeve.castShadow=true;student.add(sleeve);const cuff=sphere(student,"hoodie-cuff",.15,[x*.65,1.09,-.38],shirt,18);cuff.scale.set(1,.72,1.15);const hand=sphere(student,"hand",.105,[x*.62,1.065,-.51],skin,18);hand.scale.set(1,.68,1.2)}
-for(const x of [-.3,.3]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.55,6,18),pants);leg.name="student-leg";leg.position.set(x,.53,.58);leg.rotation.x=Math.PI/2-.18;leg.castShadow=true;student.add(leg)}
-const eyeMat=mat("#272420",.6,0,"#272420",.05);for(const x of [-.12,.12])sphere(student,"eye",.027,[x,2.17,.344],eyeMat,10);
-const faceMat=mat("#e2c2a0");sphere(student,"nose",.042,[0,2.12,.36],faceMat,14);
+const student=new THREE.Group();student.position.set(.62,0,1.13);student.rotation.y=Math.PI;scene.add(student);
+const torsoProfile=[[0,0],[.27,0],[.38,.07],[.42,.2],[.45,.48],[.43,.78],[.37,1.02],[.26,1.17],[.17,1.24],[0,1.24]].map(([r,y])=>new THREE.Vector2(r,y));
+const body=new THREE.Mesh(new THREE.LatheGeometry(torsoProfile,36),shirt);body.name="student-sweater";body.position.set(0,.56,.02);body.castShadow=true;student.add(body);
+const hood=sphere(student,"hood",.38,[0,1.84,-.17],shirt,24);hood.scale.set(1.08,.82,.8);
+const head=sphere(student,"student-head",.34,[0,2.12,-.02],mat("#805b46"),32);head.scale.set(.94,1.08,.96);
+const hair=sphere(student,"hair",.385,[0,2.35,-.04],mat("#24211e"),32);hair.scale.set(1,.57,1.04);
+const backHair=sphere(student,"back-hair",.3,[0,2.14,-.25],mat("#24211e"),24);backHair.scale.set(1,.77,.65);
+const shoulder=sphere(student,"hoodie-shoulders",.44,[0,1.61,.03],shirt,24);shoulder.scale.set(1.2,.55,.78);
+for(const x of [-1,1]){const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.63,6,20),shirt);arm.name="hoodie-sleeve";arm.position.set(x*.49,1.35,-.25);arm.rotation.z=x*.3;arm.rotation.x=-.52;arm.castShadow=true;student.add(arm);const cuff=sphere(student,"hoodie-cuff",.11,[x*.61,1.08,-.52],shirt,18);cuff.scale.set(1,.7,1.15);const hand=sphere(student,"hand",.09,[x*.59,1.055,-.63],mat("#805b46"),18);hand.scale.set(.92,.7,1.08)}
+for(const x of [-.28,.28]){const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.16,.6,6,20),pants);leg.name="student-leg";leg.position.set(x,.5,.58);leg.rotation.x=Math.PI/2-.18;leg.castShadow=true;student.add(leg)}
+
 
 const interview= new THREE.Group();interview.position.set(4.25,0,-.15);scene.add(interview);
 box(interview,"interview-desk",[2.9,.14,1.45],[0,1.05,-.18],mat("#453c31"));for(const x of [-1.2,1.2])box(interview,"interview-table-leg",[.12,1,.12],[x,.5,-.18],mat("#332d26"));
@@ -45,7 +48,7 @@ box(interview,"interview-laptop",[1.05,.07,.69],[0,1.25,.35],metal);box(intervie
 const warmLight=new THREE.PointLight("#edbd79",15,12,2);warmLight.position.set(-2.25,2.06,-.25);scene.add(warmLight);const coolLight=new THREE.PointLight("#8bb9a3",15,12,2);coolLight.position.set(2.1,3.1,-3.2);scene.add(coolLight);const fill=new THREE.HemisphereLight("#a1aa8b","#24251e",1.2);scene.add(fill);
 const key=new THREE.DirectionalLight("#fff3d8",3.1);key.position.set(-3,7,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=9;key.shadow.camera.bottom=-6;scene.add(key);
 const confetti=[],confettiMat=["#d8f481","#91c59b","#f1c68c","#e8e4d5"].map(c=>mat(c,.45,.1,c,.15));for(let i=0;i<96;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.055,.16,.035),confettiMat[i%4]);m.position.set((Math.random()-.5)*11,1+Math.random()*5,-1-Math.random()*5);m.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);m.visible=false;scene.add(m);confetti.push(m)}
-const camStops=[{p:0,pos:[-2.3,4.15,16],look:[-1.25,1.6,-.35]},{p:.24,pos:[-1.4,3.7,13.6],look:[-.55,1.5,-.3]},{p:.49,pos:[1.4,3.0,7.5],look:[.45,1.55,-.35]},{p:.72,pos:[3.0,4.0,13.7],look:[1.65,1.65,-.4]},{p:1,pos:[-.2,4.7,16.5],look:[.55,1.3,-.3]}];
+const camStops=[{p:0,pos:[-3.3,4.15,16],look:[-2.2,1.6,-.35]},{p:.24,pos:[-2.1,3.7,13.6],look:[-1.2,1.5,-.3]},{p:.49,pos:[1.4,3.0,7.5],look:[.45,1.55,-.35]},{p:.72,pos:[3.0,4.0,13.7],look:[1.65,1.65,-.4]},{p:1,pos:[-.2,4.7,16.5],look:[.55,1.3,-.3]}];
 const cpos=new THREE.Vector3(),clook=new THREE.Vector3();let scrollTarget=0,scrollValue=0,sceneActive=true,lastFrame=0;
 function smooth(a,b,x){const t=THREE.MathUtils.clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)}
 function onScroll(){const rect=story.getBoundingClientRect(),range=story.offsetHeight-innerHeight;scrollTarget=THREE.MathUtils.clamp(-rect.top/Math.max(1,range),0,1);sceneActive=rect.bottom>0&&rect.top<innerHeight;cue.style.opacity=scrollTarget>.015?".18":"1";progressFill.style.width=(scrollTarget*100)+"%"}
